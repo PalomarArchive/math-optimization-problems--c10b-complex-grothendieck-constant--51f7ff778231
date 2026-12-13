@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Rational Upper Bound on the Complex Grothendieck Constant (C_10b <= 702449/500000)"
+  description: >-
+    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization establishing
+    the exact rational upper bound C_10b <= 702449/500000 = 1.404898 on the
+    complex Grothendieck constant K_G^C (teorth/optimizationproblems constant
+    10b), proving that for every m, n : N, every complex matrix A : Fin m ->
+    Fin n -> C with polydisk bilinear norm <= M, and every pair of vector
+    families u : Fin m -> H, v : Fin n -> H of norm <= 1 in any complex inner
+    product space H, ||sum_{i,j} A_{ij} <u_i, v_j>|| <= (702449/500000) * M.
+    Adapts Haagerup's (1987) complex Gaussian duality framework with a
+    ten-branch convex mixture of seven real polynomial-preprocessed branches
+    and three analytic complex radial polynomial-moment branches certified via
+    80-bit dyadic interval arithmetic inside Lean 4.36.0
+    using standard axioms [propext, Classical.choice, Quot.sound] only.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.FA"
+    - "math.CA"
+    - "math.OC"
+  msc2020:
+    - "46B28"
+    - "47A07"
+    - "42A82"
+
+sources:
+  - title: "A new upper bound for the complex Grothendieck constant"
+    authors:
+      - "Uffe Haagerup"
+    id: "doi:10.1007/bf02790792"
+    type: "paper"
+    location: "Israel Journal of Mathematics 60 (1987), no. 2, 199-224"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Substantive upstream source [H1987] introducing the complex Gaussian
+      sign-function method and Schur dual inversion (proving K_G^C <= 1.40490913).
+      This formalization proves Haagerup's complex Gaussian duality and Schur
+      inversion from first principles in Mathlib (GrothendieckCore,
+      KernelExpansions), and extends it with a ten-branch convex mixture of seven real
+      polynomial-preprocessed branches and three analytic complex radial
+      branches (80-bit dyadic arithmetic) proving K_G^C <= 702449/500000 =
+      1.404898.
+  - title: "Grothendieck's theorem for noncommutative C*-algebras, with an Appendix on Grothendieck's constants"
+    authors:
+      - "Gilles Pisier"
+    id: "doi:10.1016/0022-1236(78)90038-1"
+    type: "paper"
+    location: "Journal of Functional Analysis 29 (1978), no. 3, 397-415"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier complex Grothendieck upper bound e^(1 - gamma) approx. 1.52621 ([P1978])."
+  - title: "Sharper Bounds for the Complex Grothendieck Constant"
+    authors:
+      - "Steven Heilman"
+      - "Chris Jones"
+      - "Giulio Malavolta"
+    id: "arxiv:2609.25462"
+    type: "paper"
+    location: "arXiv:2609.25462 (2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior tabulated asterisked upper bound 1.404898554746* and lower bound 1.4* ([HJN26])."
+  - title: "An Improved Lower Bound for the Complex Grothendieck Constant"
+    authors:
+      - "S. Guo"
+      - "E. X. Fang"
+      - "J. Lu"
+    id: "arxiv:2609.07000"
+    type: "paper"
+    location: "arXiv:2609.07000 (2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Independently replayed lower bound 1.35584631827168 ([GFL26])."
+  - title: "Optimization Problems: Constant 10b (The complex Grothendieck constant)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/10b.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/10b.md"
+    relationship: "background"
+    note: "Public problem table defining C_10b and tracking upper and lower bounds."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete formal proof of ComplexGrothendieckUB.complex_grothendieck_upper_bound
+    on Mathlib v4.36.0 using only [propext, Classical.choice, Quot.sound], with
+    zero sorry in the proof development (excluding the Comparator placeholder in
+    Challenge.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "ComplexGrothendieckUB.complex_grothendieck_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical optimization determined the ten-branch rational
+        weights and dyadic enclosures outside Lean; separately, AI-assisted
+        Lean 4.36.0 formalization and tactic synthesis built the complex
+        Gaussian unitary invariance, holomorphic Cauchy estimates,
+        zero-quadrature radial basis kernels, and 80-bit dyadic interval
+        verifiers (using decide +kernel, decide, omega, simp, ring, linarith,
+        positivity, nlinarith, norm_num, and field_simp).
+
+fidelity:
+  divergences: >-
+    No hidden hypotheses relative to the definition of C_10b in Haagerup (1987)
+    and teorth/optimizationproblems constants/10b.md: quantifies over all
+    m, n : N, all complex matrices A, and any complex inner product space H.
+    Limitation: C_10b <= 702449/500000 = 1.404898 remains above known lower
+    bounds and does not determine the exact value of K_G^C.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
+    human or third-party referee report accompanies this formalization.
