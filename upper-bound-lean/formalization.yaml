@@ -7,11 +7,11 @@ project:
     We prove in Lean 4 that the complex Grothendieck constant satisfies
     K_G^C <= 702449/500000 = 1.404898 (teorth/optimizationproblems entry 10b).
     Adapting Haagerup's complex Gaussian correlation kernel and Schur-power
-    argument, the proof uses a weighted sum of seven polynomial-preprocessed
-    kernels and three 28-term radial Gaussian-moment kernels with nonnegative
-    weights of total mass at most one. The numerical certificates use dyadic
-    interval arithmetic with 80 fractional bits over arbitrary-precision
-    integers.
+    argument together with the four baseline polynomial preprocessors RHO_1–RHO_4
+    of Heilman, Jones, and Malavolta ([HJN26], with RHO_3 negated), the proof
+    combines seven polynomial-preprocessed kernels and three 28-term radial
+    Gaussian-moment kernels with re-optimized nonnegative weights of total mass
+    at most one, verified by 80-bit dyadic interval arithmetic in Lean 4.36.0.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -57,12 +57,31 @@ sources:
     id: "arxiv:2609.25462"
     type: "paper"
     location: "arXiv:2609.25462 (2026)"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Theorem 1.1 states 1.4 < K_G^C < 1.404898554746 using mixed rounding
-      with multiple preprocessing branches and perturbed phase functions; both
-      bounds are marked * on teorth/optimizationproblems (tracked as [HJN26]).
+      Theorem 1.1 states 1.4 < K_G^C < 1.404898554746 using mixed rounding with
+      multiple preprocessing branches (marked * on teorth/optimizationproblems,
+      tracked as [HJN26]). The first four RealRho preprocessors (realRhoPq0..3,
+      99.9573% of mixture weight) reuse the 15 rational polynomial coefficients
+      of RHO_1..RHO_4 from the companion repository (with RHO_3 negated); no
+      source code is copied, and six refinement branches plus new mixture weights
+      and Lean 4 proofs are added here.
+  - title: "Bounds on the Complex Grothendieck Constant (companion repository)"
+    authors:
+      - "Steven Heilman"
+      - "Chris Jones"
+      - "Giulio Malavolta"
+    id: "https://github.com/sheilman77/grothendieck_cx"
+    type: "other"
+    location: "https://github.com/sheilman77/grothendieck_cx/blob/main/audit_sparse6_altgroups.py"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of the 15 rational polynomial coefficients for RHO_1..RHO_4
+      reused as realRhoPq0..3 (with RHO_3 negated) in RealRhoCert0..3.lean.
+      Repository has no explicit LICENSE file as of 2026-12-15; zero lines of
+      code are copied.
   - title: "An Improved Lower Bound for the Complex Grothendieck Constant"
     authors:
       - "Shengtao Guo"

@@ -17,7 +17,7 @@ Prior bounds (snapshot as of 2026-12-15; on `teorth/optimizationproblems`, an as
 - **S. Heilman, C. Jones, and G. Malavolta (2026)** (tracked as `[HJN26]` on `teorth`, [arXiv:2609.25462](https://arxiv.org/abs/2609.25462)): Theorem 1.1 states $1.4 < K_G^{\mathbb{C}} < 1.404898554746$ using mixed rounding with multiple preprocessing branches and perturbed phase functions; both bounds are marked `*` on `teorth/optimizationproblems`.
 - **S. Guo, E. X. Fang, and J. Lu (2026)** (`[GFL26]`, [arXiv:2609.07000](https://arxiv.org/abs/2609.07000)): lower bound $K_G^{\mathbb{C}} > 1.35584631827168$ (A. Canli independently checked the finite certificate for Proposition 4.1).
 
-Adapting Haagerup's complex Gaussian correlation kernel and Schur-power inversion (`haagerup_duality_bound`), this proof combines seven polynomial-preprocessed kernels (`RealRho`) and three 28-term radial kernels evaluated using closed-form Gaussian moments (`ZeroQuad`), with nonnegative weights summing to $199999999999 / 200000000000 = 1 - 5 \times 10^{-12} \le 1$. While `[HJN26]` also employs multi-branch mixed rounding schemes, the ten specific branch kernels, weights, and dyadic interval certificates verified here are constructed independently.
+Adapting Haagerup's complex Gaussian correlation kernel and Schur-power inversion (`haagerup_duality_bound`), this proof combines seven polynomial-preprocessed kernels (`RealRho`) and three 28-term radial kernels evaluated using closed-form Gaussian moments (`ZeroQuad`), with nonnegative weights summing to $199999999999 / 200000000000 = 1 - 5 \times 10^{-12} \le 1$. The first four `RealRho` preprocessors (`realRhoPq0`–`realRhoPq3`, carrying $999573098407 / 10^{12} = 0.999573098407$, i.e., $99.9573098407\%$ of the mixture weight) coincide with `RHO_1` through `RHO_4` in the companion repository of `[HJN26]` ([`sheilman77/grothendieck_cx`](https://github.com/sheilman77/grothendieck_cx), `audit_sparse6_altgroups.py`), with the sign of `RHO_3` reversed so that all mixture weights are nonnegative. No source code from `[HJN26]` is copied (that repository has no explicit `LICENSE` file); this repository adds six refinement branches (`RealRho4`–`RealRho6` and `ZeroQuad0`–`ZeroQuad2`), re-optimizes the mixture weights, and verifies the resulting ten-branch construction via an independent Lean 4.36.0 dyadic interval proof (see [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)).
 
 The improvements over the upper bounds of Haagerup and `[HJN26]` are $\approx 1.1133 \times 10^{-5}$ and $5.54746 \times 10^{-7}$, respectively. In `MasterCert.lean`, at dyadic scale $2^{80} = 1208925819614629174706176$, combining the 0th-term lower endpoint (`860508942377213716053003`), the sum of nonzero head upper bounds (`930759018069599590`), and the weighted tail bound (`97947282784213008`) gives `denomLo = 860507913670912862240405`, satisfying
 
@@ -27,7 +27,7 @@ so $2^{80}/\texttt{denomLo} \approx 1.4048979683 < 1.404898$ (margin $\approx 3.
 
 ## Proof Overview
 
-The 42 proof modules are grouped conceptually into six areas (grouped by mathematical role rather than strict import order):
+The proof consists of 42 local modules under `ComplexGrothendieckUB/` (organized into six components), with separate entry points `Solution.lean`, `Challenge.lean`, and `AxiomAudit.lean`:
 
 1. **Core reductions and Schur-power inversion (`GrothendieckCore`)**:
    Reduces vector families in any complex inner product space to finite-dimensional unit vectors via an orthonormal basis and padding that preserves all cross inner products, lifts Schur powers $w|w|^{2k}$ and real polynomial preprocessors, and proves the kernel series bound `haagerup_duality_bound`.
@@ -38,12 +38,12 @@ The 42 proof modules are grouped conceptually into six areas (grouped by mathema
 4. **28-term radial kernels (`ZeroQuadKernels`, `ZeroQuadDeriv`, `ZeroQuadBranch`)**:
    Defines the 28-term radial basis (`unitSign` plus $t, t^3, t^5$ times $e^{-\lambda t^2}$ for $\lambda = 2^k/16$, $k = 0 \dots 8$), evaluates all 16 ordered pairs of the four basis types in closed form without numerical quadrature, and proves symmetrization (`zeroQuad_branch_bound`) and geometric tail majorants.
 5. **Dyadic interval arithmetic with 80 fractional bits (`RatIntervalCert`, `DyadicSeriesCert`, `CertVerifiers`, `MasterMix`)**:
-   - Uses arbitrary-precision `Int` endpoints scaled by $2^{80}$; initial enclosure widths are $10^{-15}$ for $\pi$ and $2 \times 10^{-15}$ for $\sqrt{\pi}$.
+   - Uses arbitrary-precision `Int` endpoints scaled by $2^{80}$; before outward rounding to dyadic endpoints, the initial rational enclosure widths are $10^{-15}$ for $\pi$ and $2 \times 10^{-15}$ for $\sqrt{\pi}$.
    - Verifies cosine circle covers for $\operatorname{Re}(z P(z)^2) \le B$, Horner enclosures for `realRhoPoly`, and chord-convexity enclosures on $[0, 24)$ plus analytic tails for $t \ge 24$.
    - Verifies series coefficients up to each branch's truncation order ($K = 65, 62, 90, 118, 40, 225, 175$ across the seven `RealRho` branches, 782 intervals; $K = 360$ across each of the three `ZeroQuad` branches, 1,083 intervals; 1,865 total). In each `ZeroQuad` branch, orthogonality $\operatorname{Re}(c_f[0]\,\overline{c_g[0]}) = 0$ cancels the slowly decaying `unitSign`–`unitSign` contribution after symmetrization, allowing a geometric bound on the tail from $n = 361$.
    - `ComplexGrothendieckUB.master_mixture_bound` (in `MasterMix.lean`) combines the ten branches with nonnegative weights summing to at most one.
-6. **Branch certificates and assembly (`RealRhoCert0`–`RealRhoCert6`, `ZeroQuadCert0`–`ZeroQuadCert2` with data and grid modules, `MasterCert`, `Solution`, `AxiomAudit`)**:
-   `MasterCert` combines all ten branch certificates and proves the final rational inequality; `AxiomAudit` prints the axiom dependencies of the main theorem.
+6. **Branch certificates and assembly (`RealRhoCert0`–`RealRhoCert6`, `ZeroQuadCert0`–`ZeroQuadCert2` with data and grid modules, `MasterCert`)**:
+   `MasterCert` instantiates `master_mixture_bound` across all ten branch certificates and verifies the final integer inequality. Top-level entry points are `Solution.lean` (re-exporting the main theorem) and `AxiomAudit.lean` (printing its axiom dependencies).
 
 ## Verification, Scope, and Building
 

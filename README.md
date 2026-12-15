@@ -5,6 +5,7 @@ We prove in Lean 4.36.0 (`Mathlib v4.36.0`) that the complex Grothendieck consta
 $$K_G^{\mathbb{C}} \le \frac{702449}{500000} = 1.404898.$$
 
 - Proof overview, prior bounds, modeling scope, and verification instructions: [`upper-bound-lean/README.md`](upper-bound-lean/README.md)
+- Mathematical parameter provenance and upstream notices: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
 - Main theorem: `ComplexGrothendieckUB.complex_grothendieck_upper_bound` (`upper-bound-lean/Solution.lean`)
 - Comparator configuration: [`upper-bound-lean/comparator.json`](upper-bound-lean/comparator.json)
 
