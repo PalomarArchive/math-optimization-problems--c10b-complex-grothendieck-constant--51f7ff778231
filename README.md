@@ -1,24 +1,22 @@
-# Complex Grothendieck Constant (`C_10b <= 702449/500000`)
+# An Upper Bound for the Complex Grothendieck Constant
 
-Self-contained Lean 4.36.0 (`Mathlib v4.36.0`) formalization proving the unconditional upper bound
+We prove in Lean 4.36.0 (`Mathlib v4.36.0`) that the complex Grothendieck constant $K_G^{\mathbb{C}}$ ([`teorth/optimizationproblems` entry `10b`](https://teorth.github.io/optimizationproblems/constants/10b.html)) satisfies
 
-$$C_{10b} = K_G^{\mathbb{C}} \le \frac{702449}{500000} = 1.404898$$
+$$K_G^{\mathbb{C}} \le \frac{702449}{500000} = 1.404898.$$
 
-on the complex Grothendieck constant (constant `10b` in [`teorth/optimizationproblems`](https://teorth.github.io/optimizationproblems/constants/10b.html)), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) without `native_decide`.
+- Proof overview, prior bounds, modeling scope, and verification instructions: [`upper-bound-lean/README.md`](upper-bound-lean/README.md)
+- Main theorem: `ComplexGrothendieckUB.complex_grothendieck_upper_bound` (`upper-bound-lean/Solution.lean`)
+- Comparator configuration: [`upper-bound-lean/comparator.json`](upper-bound-lean/comparator.json)
 
-## Contents
-
-| Directory | Bound | Main Theorem | Palomar Config |
-| :--- | :--- | :--- | :--- |
-| [`upper-bound-lean/`](upper-bound-lean/) | $C_{10b} \le 702449/500000 = 1.404898$ | `ComplexGrothendieckUB.complex_grothendieck_upper_bound` | `upper-bound-lean/comparator.json` |
-
-See [`upper-bound-lean/README.md`](upper-bound-lean/README.md) for mathematical background, comparison with prior literature, full certificate architecture, scope, and build instructions.
+`Solution.lean` and its 42 local proof modules contain no `sorry` or `native_decide`. The main theorem depends only on `propext`, `Classical.choice`, and `Quot.sound` (see `upper-bound-lean/AxiomAudit.lean`). `Challenge.lean` contains the single deliberate Comparator placeholder.
 
 ## Building
 
 ```bash
 cd upper-bound-lean
+lake exe cache get
 lake build
+lake build AxiomAudit
 ```
 
 ## AI Assistance
@@ -28,5 +26,7 @@ Prepared with AI assistance.
 ---
 
 ## License
+
+Copyright (c) 2026 G. Du.
 
 This repository is licensed under [CC-BY-NC-SA-4.0](LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
