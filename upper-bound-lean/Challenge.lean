@@ -5,9 +5,12 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 /-!
 # An Upper Bound for the Complex Grothendieck Constant (`C_{10b} ≤ 702449 / 500000`)
 
-Closed-unit-ball formulation of `teorth/optimizationproblems` entry `10b`
-(equivalent to the unit-circle/unit-sphere statement on `constants/10b.md` by the
-maximum modulus principle in each coordinate; see `formalization.yaml` `fidelity`):
+Closed-unit-ball formulation of `teorth/optimizationproblems` entry `10b`:
+the closed-polydisk scalar hypothesis agrees with the unit-circle statement on
+`constants/10b.md` by the maximum modulus principle in each coordinate (not
+separately formalized here), and closed-unit-ball vector families reduce to
+finite-dimensional unit vectors by orthogonal padding preserving cross inner
+products (see `formalization.yaml` `fidelity`).
 For every pair of dimensions `m, n : ℕ`, every complex matrix `A : Fin m → Fin n → ℂ`,
 every real `M` bounding the complex polydisk bilinear norm
 `‖∑ i, ∑ j, A i j * s i * t j‖ ≤ M` for all `‖s i‖ ≤ 1`, `‖t j‖ ≤ 1`,

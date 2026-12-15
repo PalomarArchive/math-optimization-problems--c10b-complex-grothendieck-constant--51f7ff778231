@@ -4,14 +4,16 @@ version: "v0.4"
 project:
   name: "An Upper Bound for the Complex Grothendieck Constant"
   description: >-
-    We prove in Lean 4 that the complex Grothendieck constant satisfies
-    K_G^C <= 702449/500000 = 1.404898 (teorth/optimizationproblems entry 10b).
-    Adapting Haagerup's complex Gaussian correlation kernel and Schur-power
-    argument together with the four baseline polynomial preprocessors RHO_1–RHO_4
-    of Heilman, Jones, and Malavolta ([HJN26], with RHO_3 negated), the proof
-    combines seven polynomial-preprocessed kernels and three 28-term radial
-    Gaussian-moment kernels with re-optimized nonnegative weights of total mass
-    at most one, verified by 80-bit dyadic interval arithmetic in Lean 4.36.0.
+    We formalize the closed-unit-ball complex Grothendieck inequality in Lean 4
+    with constant 702449/500000 = 1.404898 (implying K_G^C <= 1.404898 for
+    teorth/optimizationproblems entry 10b by the maximum modulus principle, not
+    separately formalized here). Adapting Haagerup's complex Gaussian
+    correlation kernel and Schur-power lifting argument together with the four
+    baseline polynomial preprocessors RHO_1–RHO_4 of Heilman, Jones, and
+    Malavolta ([HJN26], with RHO_3 negated), the proof combines seven
+    polynomial-preprocessed kernels and three 28-term radial Gaussian-moment
+    kernels with re-optimized nonnegative weights of total mass at most one,
+    verified by 80-bit dyadic interval arithmetic in Lean 4.36.0.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -80,8 +82,8 @@ sources:
     note: >-
       Source of the 15 rational polynomial coefficients for RHO_1..RHO_4
       reused as realRhoPq0..3 (with RHO_3 negated) in RealRhoCert0..3.lean.
-      Repository has no explicit LICENSE file as of 2026-12-15; zero lines of
-      code are copied.
+      Repository has no explicit LICENSE file as of 2026-12-15; no source code
+      from that repository is copied here.
   - title: "An Improved Lower Bound for the Complex Grothendieck Constant"
     authors:
       - "Shengtao Guo"
@@ -110,7 +112,14 @@ sources:
     relationship: "background"
     note: "Provides the unit-sphere formulation and the table of reported bounds."
 
-related_formalizations: []
+related_formalizations:
+  - name: "142-complex-grothendieck (Ali Uyar)"
+    id: "https://github.com/aliuyar1234/verified-math-bounds/tree/main/142-complex-grothendieck"
+    relationship: "independent"
+    note: >-
+      Independent public Lean 4.34.0 project dated 2026-12-05 (not reviewed
+      here) reporting a stronger upper bound of 1.404570 in Lean and
+      1.404502384 via an external exact-arithmetic certificate.
 
 status:
   scope: >-

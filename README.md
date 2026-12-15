@@ -1,6 +1,6 @@
 # An Upper Bound for the Complex Grothendieck Constant
 
-We prove in Lean 4.36.0 (`Mathlib v4.36.0`) that the complex Grothendieck constant $K_G^{\mathbb{C}}$ ([`teorth/optimizationproblems` entry `10b`](https://teorth.github.io/optimizationproblems/constants/10b.html)) satisfies
+We formalize the closed-unit-ball complex Grothendieck inequality in Lean 4.36.0 (`Mathlib v4.36.0`) with constant $702449 / 500000 = 1.404898$. By the maximum modulus principle in each scalar coordinate (not separately formalized here), this implies that the complex Grothendieck constant $K_G^{\mathbb{C}}$ ([`teorth/optimizationproblems` entry `10b`](https://teorth.github.io/optimizationproblems/constants/10b.html)) satisfies
 
 $$K_G^{\mathbb{C}} \le \frac{702449}{500000} = 1.404898.$$
 
