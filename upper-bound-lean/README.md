@@ -14,8 +14,8 @@ Selected prior bounds and related work (as of 2026-12-15; `*` follows the catalo
 
 - **G. Pisier (1978)** (`[P1978]`, [doi:10.1016/0022-1236(78)90038-1](https://doi.org/10.1016/0022-1236(78)90038-1)): $K_G^{\mathbb{C}} \le e^{1 - \gamma} \approx 1.5262051$.
 - **U. Haagerup (1987)** (`[H1987]`, [doi:10.1007/bf02790792](https://doi.org/10.1007/bf02790792)): $K_G^{\mathbb{C}} \le \frac{8}{\pi(K_0 + 1)} \approx 1.4049091327358$, where $K_0 \approx 0.812558$ is the unique root in $(0, 1)$ of Haagerup's defining integral equation, via complex Gaussian sign-function correlation and Schur products.
-- **S. Heilman, C. Jones, and G. Malavolta (2026)** (catalog label `[HJN26]`, [arXiv:2609.25462](https://arxiv.org/abs/2609.25462)): `teorth/optimizationproblems` displays the Theorem 1.1 bounds $1.4^* < K_G^{\mathbb{C}} < 1.404898554746^*$; the paper body further gives the unreviewed refined bounds $K_G^{\mathbb{C}} > 4000/2857 \approx 1.400070$ (Theorem 7.1) and $K_G^{\mathbb{C}} < 1.404898554745441$ (Eq. (6.36) with Lemma 3.2).
-- **A. Uyar (2026)** ([`aliuyar1234/verified-math-bounds@446dcfe6`](https://github.com/aliuyar1234/verified-math-bounds/tree/446dcfe64dc98fa6cf2015844a116bbc12b0162e/142-complex-grothendieck), dated 2026-12-05, not independently checked here): reports smaller upper bounds of $1.404570$ in Lean 4.34.0 and $1.404502384$ via an external exact-arithmetic certificate. Our bound of $1.404898$ improves on `[H1987]` and the displayed `[HJN26]` upper bound, while Uyar independently reports smaller upper bounds.
+- **S. Heilman, C. Jones, and G. Malavolta (2026)** (catalog label `[HJN26]`, [arXiv:2609.25462](https://arxiv.org/abs/2609.25462)): `teorth/optimizationproblems` displays the Theorem 1.1 bounds $1.4^* < K_G^{\mathbb{C}} < 1.404898554746^*$; the paper body further gives the unreviewed refined bounds $K_G^{\mathbb{C}} > 4000/2857 \approx 1.400070$ (derived from Theorem 7.1 in the proof of Theorem 1.1) and $K_G^{\mathbb{C}} < 1.404898554745441$ (Eq. (6.36) with Lemma 3.2).
+- **A. Uyar (2026)** ([`aliuyar1234/verified-math-bounds@446dcfe6`](https://github.com/aliuyar1234/verified-math-bounds/tree/446dcfe64dc98fa6cf2015844a116bbc12b0162e/142-complex-grothendieck), dated 2026-12-05, not independently checked here): reports smaller upper bounds of $1.404570$ in Lean 4.34.0 and $1.404502384$ via an external exact-arithmetic certificate.
 - **S. Guo, E. X. Fang, and J. Lu (2026)** (`[GFL26]`, [arXiv:2609.07000](https://arxiv.org/abs/2609.07000)): lower bound $K_G^{\mathbb{C}} > 1.35584631827168$ (A. Canli independently checked the finite certificate for Proposition 4.1).
 
 The proof adapts Haagerup's complex Gaussian correlation kernel, Schur-power lifting, and triangle-inequality isolation of the linear term (`haagerup_duality_bound`). It combines seven polynomial-preprocessed kernels (`RealRho`) and three 28-term radial kernels evaluated via closed-form Gaussian moments (`ZeroQuad`), with nonnegative weights summing to $999999999995 / 10^{12} = 1 - 5 \times 10^{-12} \le 1$.
@@ -26,7 +26,7 @@ This bound improves on Haagerup (`[H1987]`) by $\approx 1.1133 \times 10^{-5}$ a
 
 $$702449 \cdot \texttt{denomLo} - 500000 \cdot 2^{80} = 13642904481814822251845 > 0,$$
 
-so $2^{80}/\texttt{denomLo} \approx 1.4048979683 < 1.404898$ (margin $\approx 3.17 \times 10^{-8}$). Relative to lower bounds, the gap is $\approx 0.04905168$ above `[GFL26]` ($1.35584631827168$), $0.004898$ above `[HJN26]` Theorem 1.1's lower bound $1.4^*$, and $\approx 0.004828$ above `[HJN26]` Theorem 7.1's $4000/2857$.
+so $2^{80}/\texttt{denomLo} \approx 1.4048979683 < 1.404898$ (margin $\approx 3.17 \times 10^{-8}$). Relative to lower bounds, the gap is $\approx 0.04905168$ above `[GFL26]` ($1.35584631827168$), $0.004898$ above `[HJN26]` Theorem 1.1's lower bound $1.4^*$, and $\approx 0.004828$ above `[HJN26]`'s $4000/2857$ (derived from Theorem 7.1).
 
 ## Proof Overview
 
