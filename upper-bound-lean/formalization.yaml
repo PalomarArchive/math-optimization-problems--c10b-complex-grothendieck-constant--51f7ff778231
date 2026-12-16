@@ -4,16 +4,14 @@ version: "v0.4"
 project:
   name: "An Upper Bound for the Complex Grothendieck Constant"
   description: >-
-    We formalize the closed-unit-ball complex Grothendieck inequality in Lean 4
-    with constant 702449/500000 = 1.404898 (implying K_G^C <= 1.404898 for
-    teorth/optimizationproblems entry 10b by the maximum modulus principle, not
-    separately formalized here). Adapting Haagerup's complex Gaussian
-    correlation kernel and Schur-power lifting argument together with the four
-    baseline polynomial preprocessors RHO_1-RHO_4 of Heilman, Jones, and
-    Malavolta ([HJN26], with RHO_3 negated), the proof combines seven
-    polynomial-preprocessed kernels and three 28-term radial Gaussian-moment
-    kernels with re-optimized nonnegative weights of total mass at most one,
-    verified by dyadic interval arithmetic with 80 fractional bits in Lean 4.36.0.
+    We prove the closed-unit-ball complex Grothendieck inequality in Lean 4.36.0
+    with constant 702449/500000 = 1.404898, implying K_G^C <= 1.404898 for
+    teorth/optimizationproblems entry 10b via coordinate-wise affinity (not
+    separately formalized). The proof adapts Haagerup's complex Gaussian
+    correlation kernel and Schur-power lifting to a convex mixture of seven
+    polynomial-preprocessed kernels (including RHO_1-RHO_4 from [HJN26]) and
+    three 28-term radial Gaussian-moment kernels. All numerical estimates are
+    checked by 80-bit dyadic interval arithmetic under standard axioms only.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -62,12 +60,12 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Catalog label [HJN26]. Theorem 1.1 states 1.4 < K_G^C < 1.404898554746;
-      Theorem 7.1 gives K_G^C > 4000/2857, and Eq. (6.36) together with
-      Lemma 3.2 gives K_G^C < 1.404898554745441 (both marked * on teorth).
-      Four baseline RealRho preprocessors (99.9573% of mixture weight) reuse
-      the 15 rational polynomial coefficients of RHO_1-RHO_4 (with RHO_3
-      negated); six refinement branches and new weights are added here.
+      Catalog label [HJN26]. The teorth catalog displays the Theorem 1.1 bounds
+      1.4* < K_G^C < 1.404898554746*; the paper body further gives the
+      unreviewed refined bounds K_G^C > 4000/2857 (Theorem 7.1) and
+      K_G^C < 1.404898554745441 (Eq. (6.36) with Lemma 3.2). Our four baseline
+      RealRho preprocessors carry 99.9573% of total mixture weight; six
+      refinement branches and new weights are added here.
   - title: "Bounds on the Complex Grothendieck Constant (companion repository to [HJN26])"
     id: "https://github.com/sheilman77/grothendieck_cx/tree/7139f4cb8d0f30c2eb4c1267c46732a9d5229c3f"
     type: "other"
@@ -110,7 +108,7 @@ sources:
 
 related_formalizations:
   - name: "142-complex-grothendieck (Ali Uyar)"
-    id: "https://github.com/aliuyar1234/verified-math-bounds/tree/main/142-complex-grothendieck"
+    id: "https://github.com/aliuyar1234/verified-math-bounds/tree/446dcfe64dc98fa6cf2015844a116bbc12b0162e/142-complex-grothendieck"
     relationship: "independent"
     note: >-
       Independent public Lean 4.34.0 project dated 2026-12-05 (not reviewed
