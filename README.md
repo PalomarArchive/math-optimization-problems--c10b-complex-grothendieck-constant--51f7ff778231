@@ -9,7 +9,7 @@ $$K_G^{\mathbb{C}} \le \frac{702449}{500000} = 1.404898.$$
 - Main theorem: `ComplexGrothendieckUB.complex_grothendieck_upper_bound` (`upper-bound-lean/Solution.lean`)
 - Comparator configuration: [`upper-bound-lean/comparator.json`](upper-bound-lean/comparator.json)
 
-`Solution.lean` and its 42 local proof modules contain no `sorry` or `native_decide`. The main theorem depends only on `propext`, `Classical.choice`, and `Quot.sound` (see `upper-bound-lean/AxiomAudit.lean`). `Challenge.lean` contains the single deliberate Comparator placeholder.
+`Solution.lean` and its 174 local proof modules contain no `sorry` or `native_decide`. The main theorem depends only on `propext`, `Classical.choice`, and `Quot.sound` (see `upper-bound-lean/AxiomAudit.lean`). `Challenge.lean` contains the single deliberate Comparator placeholder.
 
 ## Building
 

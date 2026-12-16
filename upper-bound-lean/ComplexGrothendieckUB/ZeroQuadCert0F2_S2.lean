@@ -1,0 +1,13 @@
+module
+
+public import ComplexGrothendieckUB.ZeroQuadCert0IntData
+
+@[expose] public section
+
+namespace ComplexGrothendieckUB
+
+theorem zqGrid512_F2_0_s2_ok :
+    checkDyZqChordGridIntRange zqCfReDy0 zqCfImDy0 1584 1820 zqGrid512_F2_0_s2 = true := by
+  decide +kernel
+
+end ComplexGrothendieckUB

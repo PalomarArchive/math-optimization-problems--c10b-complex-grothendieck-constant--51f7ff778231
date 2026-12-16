@@ -10,21 +10,11 @@ namespace ComplexGrothendieckUB
 open Real Complex MeasureTheory Filter Topology Polynomial
 
 
-def dyScaleNat : ℕ := 1208925819614629174706176
-def dyScale : ℤ := 1208925819614629174706176
-def dyScaleM1 : ℤ := 1208925819614629174706175
-
 lemma dyScale_pos : (0 : ℤ) < dyScale := by decide
 lemma dyScale_posR : (0 : ℝ) < (dyScale : ℝ) := by exact_mod_cast dyScale_pos
 
 def dyContains (I : ℤ × ℤ) (x : ℝ) : Prop :=
   (I.1 : ℝ) ≤ x * (dyScale : ℝ) ∧ x * (dyScale : ℝ) ≤ (I.2 : ℝ)
-
-def dyLo : ℤ → ℤ
-  | Int.ofNat n => Int.ofNat (n / dyScaleNat)
-  | Int.negSucc n => Int.negSucc (n / dyScaleNat)
-
-def dyHi (x : ℤ) : ℤ := dyLo (x + dyScaleM1)
 
 lemma dyLo_eq_ediv (x : ℤ) : dyLo x = x / dyScale := by
   cases x <;> rfl
@@ -52,11 +42,6 @@ lemma dyLo_mul_leR (x : ℤ) : ((dyLo x : ℤ) : ℝ) * (dyScale : ℝ) ≤ (x :
 lemma le_dyHi_mulR (x : ℤ) : (x : ℝ) ≤ ((dyHi x : ℤ) : ℝ) * (dyScale : ℝ) := by
   exact_mod_cast le_dyHi_mul x
 
-def dyOfRat (q : ℚ) : ℤ × ℤ :=
-  let n : ℤ := q.num * dyScale
-  let d : ℤ := (q.den : ℤ)
-  (n / d, (n + (d - 1)) / d)
-
 lemma dyOfRat_sound (q : ℚ) : dyContains (dyOfRat q) (q : ℝ) := by
   unfold dyContains dyOfRat
   dsimp only
@@ -83,36 +68,17 @@ lemma dyOfRat_sound (q : ℚ) : dyContains (dyOfRat q) (q : ℝ) := by
 
 lemma dyContains_zero : dyContains (0, 0) 0 := by simp [dyContains]
 
-def dyAdd (a b : ℤ × ℤ) : ℤ × ℤ := (a.1 + b.1, a.2 + b.2)
-
 lemma dyAdd_sound {a b : ℤ × ℤ} {x y : ℝ} (hx : dyContains a x) (hy : dyContains b y) :
     dyContains (dyAdd a b) (x + y) := by
   unfold dyContains dyAdd at *; push_cast; constructor <;> linarith
-
-def dySub (a b : ℤ × ℤ) : ℤ × ℤ := (a.1 - b.2, a.2 - b.1)
 
 lemma dySub_sound {a b : ℤ × ℤ} {x y : ℝ} (hx : dyContains a x) (hy : dyContains b y) :
     dyContains (dySub a b) (x - y) := by
   unfold dyContains dySub at *; push_cast; constructor <;> linarith
 
-def dyNeg (a : ℤ × ℤ) : ℤ × ℤ := (-a.2, -a.1)
-
 lemma dyNeg_sound {a : ℤ × ℤ} {x : ℝ} (hx : dyContains a x) :
     dyContains (dyNeg a) (-x) := by
   unfold dyContains dyNeg at *; push_cast; constructor <;> linarith
-
-def intNonneg : ℤ → Bool
-  | Int.ofNat _ => true
-  | Int.negSucc _ => false
-
-def intNonpos : ℤ → Bool
-  | Int.ofNat 0 => true
-  | Int.negSucc _ => true
-  | Int.ofNat (_ + 1) => false
-
-def intLe (x y : ℤ) : Bool := intNonneg (y - x)
-def intMin (x y : ℤ) : ℤ := if intLe x y then x else y
-def intMax (x y : ℤ) : ℤ := if intLe x y then y else x
 
 private lemma intNonneg_iff (x : ℤ) : intNonneg x = true ↔ 0 ≤ x := by
   cases x <;> simp [intNonneg]
@@ -146,22 +112,6 @@ private lemma right_le_intMax (x y : ℤ) : y ≤ intMax x y := by
   · exact le_rfl
   · have : ¬(x ≤ y) := fun hx => h ((intLe_iff x y).mpr hx)
     omega
-
-def dyMul (a b : ℤ × ℤ) : ℤ × ℤ :=
-  match a, b with
-  | (a1, a2), (b1, b2) =>
-    if intNonneg a1 then
-      if intNonneg b1 then (dyLo (a1 * b1), dyHi (a2 * b2))
-      else if intNonpos b2 then (dyLo (a2 * b1), dyHi (a1 * b2))
-      else (dyLo (a2 * b1), dyHi (a2 * b2))
-    else if intNonpos a2 then
-      if intNonneg b1 then (dyLo (a1 * b2), dyHi (a2 * b1))
-      else if intNonpos b2 then (dyLo (a2 * b2), dyHi (a1 * b1))
-      else (dyLo (a1 * b2), dyHi (a1 * b1))
-    else
-      if intNonneg b1 then (dyLo (a1 * b2), dyHi (a2 * b2))
-      else if intNonpos b2 then (dyLo (a2 * b1), dyHi (a1 * b1))
-      else (dyLo (intMin (a1 * b2) (a2 * b1)), dyHi (intMax (a1 * b1) (a2 * b2)))
 
 lemma dyMul_sound {a b : ℤ × ℤ} {x y : ℝ} (hx : dyContains a x) (hy : dyContains b y) :
     dyContains (dyMul a b) (x * y) := by
@@ -267,13 +217,6 @@ lemma dyMul_sound {a b : ℤ × ℤ} {x y : ℝ} (hx : dyContains a x) (hy : dyC
         · nlinarith [hx.1, hx.2, hy.1, hy.2, hmax1, hmax2]
         · nlinarith [hx.1, hx.2, hy.1, hy.2, hmax1]
 
-def dySq (a : ℤ × ℤ) : ℤ × ℤ :=
-  match a with
-  | (a1, a2) =>
-    if intNonneg a1 then (dyLo (a1 * a1), dyHi (a2 * a2))
-    else if intNonpos a2 then (dyLo (a2 * a2), dyHi (a1 * a1))
-    else (0, dyHi (intMax (a1 * a1) (a2 * a2)))
-
 lemma dySq_sound {a : ℤ × ℤ} {x : ℝ} (hx : dyContains a x) :
     dyContains (dySq a) (x ^ 2) := by
   rcases a with ⟨a1, a2⟩
@@ -306,12 +249,6 @@ lemma dySq_sound {a : ℤ × ℤ} {x : ℝ} (hx : dyContains a x) :
       · nlinarith [hx.2, hsq, hm2, hdh]
       · nlinarith [hx.1, hsq, hm1, hdh]
 
-def dySqNonneg (a : ℤ × ℤ) : ℤ × ℤ :=
-  match a with
-  | (a1, a2) =>
-    let lo := if intNonneg a1 then dyLo (a1 * a1) else 0
-    (lo, dyHi (a2 * a2))
-
 lemma dySqNonneg_sound {a : ℤ × ℤ} {x : ℝ} (hx0 : 0 ≤ x) (hx : dyContains a x) :
     dyContains (dySqNonneg a) (x ^ 2) := by
   rcases a with ⟨a1, a2⟩
@@ -329,13 +266,6 @@ lemma dySqNonneg_sound {a : ℤ × ℤ} {x : ℝ} (hx0 : 0 ≤ x) (hx : dyContai
       exact le_of_mul_le_mul_right (by nlinarith [hx.1, hsq]) hS
     · push_cast; positivity
   · exact le_of_mul_le_mul_right (by nlinarith [hx.2, hsq, mul_nonneg hx0 hS.le]) hS
-
-def dyPow (a : ℤ × ℤ) : ℕ → ℤ × ℤ
-  | 0 => (dyScale, dyScale)
-  | n + 1 =>
-      let h := dyPow a ((n + 1) / 2)
-      let sq := dyMul h h
-      if (n + 1) % 2 = 0 then sq else dyMul a sq
 
 lemma dyPow_sound (a : ℤ × ℤ) {x : ℝ} (hx : dyContains a x) :
     ∀ n : ℕ, dyContains (dyPow a n) (x ^ n) := by
@@ -359,14 +289,6 @@ lemma dyPow_sound (a : ℤ × ℤ) {x : ℝ} (hx : dyContains a x) :
           rw [← pow_add, ← pow_succ']; congr 1; omega
         rwa [heq] at hmul
 
-def dyPow64 (a : ℤ × ℤ) : ℤ × ℤ :=
-  let a2 := dySqNonneg a
-  let a4 := dySqNonneg a2
-  let a8 := dySqNonneg a4
-  let a16 := dySqNonneg a8
-  let a32 := dySqNonneg a16
-  dySqNonneg a32
-
 lemma dyPow64_sound {a : ℤ × ℤ} {x : ℝ} (hx0 : 0 ≤ x) (hx : dyContains a x) :
     dyContains (dyPow64 a) (x ^ 64) := by
   have h2 := dySqNonneg_sound hx0 hx
@@ -377,9 +299,6 @@ lemma dyPow64_sound {a : ℤ × ℤ} {x : ℝ} (hx0 : 0 ≤ x) (hx : dyContains 
   have h64 := dySqNonneg_sound (sq_nonneg _) h32
   have heq : (((((x ^ 2) ^ 2) ^ 2) ^ 2) ^ 2) ^ 2 = x ^ 64 := by ring
   rwa [heq] at h64
-
-def dyScaleInt (c : ℤ) (a : ℤ × ℤ) : ℤ × ℤ :=
-  if intNonneg c then (c * a.1, c * a.2) else (c * a.2, c * a.1)
 
 lemma dyScaleInt_sound (c : ℤ) {a : ℤ × ℤ} {x : ℝ} (hx : dyContains a x) :
     dyContains (dyScaleInt c a) ((c : ℝ) * x) := by
@@ -393,9 +312,6 @@ lemma dyScaleInt_sound (c : ℤ) {a : ℤ × ℤ} {x : ℝ} (hx : dyContains a x
       exact_mod_cast (show c ≤ 0 by omega)
     push_cast
     constructor <;> nlinarith [hx.1, hx.2]
-
-def dyDivPosInt (d : ℤ) (a : ℤ × ℤ) : ℤ × ℤ :=
-  (a.1 / d, (a.2 + (d - 1)) / d)
 
 lemma dyDivPosInt_sound {d : ℤ} (hd : 0 < d) {a : ℤ × ℤ} {x : ℝ} (hx : dyContains a x) :
     dyContains (dyDivPosInt d a) (x / (d : ℝ)) := by
@@ -414,8 +330,6 @@ lemma dyDivPosInt_sound {d : ℤ} (hd : 0 < d) {a : ℤ × ℤ} {x : ℝ} (hx : 
   · rw [div_mul_eq_mul_div, le_div_iff₀ hdR]; linarith [hx.1]
   · rw [div_mul_eq_mul_div, div_le_iff₀ hdR]; linarith [hx.2]
 
-def dyAbsHi (I : ℤ × ℤ) : ℤ := intMax (-I.1) I.2
-
 lemma dyAbsHi_sound {I : ℤ × ℤ} {x : ℝ} (hI : dyContains I x) :
     |x| * (dyScale : ℝ) ≤ (dyAbsHi I : ℝ) := by
   unfold dyContains dyAbsHi at *
@@ -424,9 +338,6 @@ lemma dyAbsHi_sound {I : ℤ × ℤ} {x : ℝ} (hI : dyContains I x) :
   have h1 : (-I.1 : ℝ) ≤ (intMax (-I.1) I.2 : ℤ) := by exact_mod_cast left_le_intMax (-I.1) I.2
   have h2 : (I.2 : ℝ) ≤ (intMax (-I.1) I.2 : ℤ) := by exact_mod_cast right_le_intMax (-I.1) I.2
   constructor <;> linarith [hI.1, hI.2]
-
-def dyPi : ℤ × ℤ := (3797952473636338292504346, 3797952473636339501430167)
-def dySqrtPi : ℤ × ℤ := (2142765224435055460578625, 2142765224435057878430265)
 
 private lemma dyPi_eq : dyPi = ((dyOfRat piLoQ).1, (dyOfRat piHiQ).2) := by decide +kernel
 private lemma dySqrtPi_eq : dySqrtPi = ((dyOfRat sqrtPiLoQ).1, (dyOfRat sqrtPiHiQ).2) := by decide +kernel
@@ -453,15 +364,6 @@ lemma dySqrtPi_sound : dyContains dySqrtPi (Real.sqrt Real.pi) := by
   · exact hlo.1.trans (mul_le_mul_of_nonneg_right hsp.1 hS.le)
   · exact (mul_le_mul_of_nonneg_right hsp.2 hS.le).trans hhi.2
 
-
-def dyPsiConstSeqAux (n : ℕ) (cur : ℤ × ℤ) : ℕ → List (ℤ × ℤ)
-  | 0 => [cur]
-  | rem + 1 =>
-      let nxt := dyDivPosInt (2 * ((n + 2 : ℕ) : ℤ)) (dyScaleInt (2 * (n : ℤ) + 1) cur)
-      cur :: dyPsiConstSeqAux (n + 1) nxt rem
-
-def dyPsiConstSeq (K : ℕ) : List (ℤ × ℤ) :=
-  dyPsiConstSeqAux 0 (dyOfRat (1 / 2)) K
 
 lemma dyPsiConstSeqAux_sound : ∀ (rem n : ℕ) (cur : ℤ × ℤ),
     dyContains cur (psiConstRat n : ℝ) →
@@ -492,13 +394,6 @@ lemma dyPsiConstSeqAux_sound : ∀ (rem n : ℕ) (cur : ℤ × ℤ),
           have hadd : n + 1 + k = n + (k + 1) := by omega
           rw [hadd] at h1
           simpa [dyPsiConstSeqAux, nxt] using h1
-
-def dyAlphaSeqAux (n : ℕ) : List (ℤ × ℤ) → List (ℤ × ℤ)
-  | [] => []
-  | p :: ps => dyScaleInt ((n + 1 : ℕ) : ℤ) (dyMul p p) :: dyAlphaSeqAux (n + 1) ps
-
-def dyAlphaSeq (K : ℕ) : List (ℤ × ℤ) :=
-  dyAlphaSeqAux 0 (dyPsiConstSeq K)
 
 lemma dyAlphaSeq_sound (K : ℕ) :
     (dyAlphaSeq K).length = K + 1 ∧
@@ -543,12 +438,6 @@ lemma dyAlphaSeq_sound (K : ℕ) :
   have hj' : j < (dyPsiConstSeq K).length := by rw [dyPsiConstSeq, hpsi.1]; omega
   simpa [dyAlphaSeq] using hres.2 j hj'
 
-def dyAddScaled : ℕ → (ℤ × ℤ) → List (ℤ × ℤ) → List (ℤ × ℤ) → List (ℤ × ℤ)
-  | 0, _, _, _ => []
-  | _, _, [], acc => acc
-  | L + 1, c, h :: hs, [] => dyMul c h :: dyAddScaled L c hs []
-  | L + 1, c, h :: hs, a :: as => dyAdd a (dyMul c h) :: dyAddScaled L c hs as
-
 lemma dyAddScaled_getD : ∀ (L : ℕ) (c : ℤ × ℤ) (H acc : List (ℤ × ℤ)) (i : ℕ), i < L →
     (dyAddScaled L c H acc).getD i (0, 0) =
       dyAdd (acc.getD i (0, 0)) (if i < H.length then dyMul c (H.getD i (0, 0)) else (0, 0))
@@ -560,12 +449,6 @@ lemma dyAddScaled_getD : ∀ (L : ℕ) (c : ℤ × ℤ) (H acc : List (ℤ × �
       simpa [dyAddScaled] using dyAddScaled_getD L c hs [] i (by omega)
   | L + 1, c, _ :: hs, _ :: as, i + 1, hi => by
       simpa [dyAddScaled] using dyAddScaled_getD L c hs as i (by omega)
-
-def dyAddShifted : ℕ → ℕ → (ℤ × ℤ) → List (ℤ × ℤ) → List (ℤ × ℤ) → List (ℤ × ℤ)
-  | 0, _, _, _, _ => []
-  | L + 1, 0, c, H, acc => dyAddScaled (L + 1) c H acc
-  | L + 1, d + 1, c, H, [] => (0, 0) :: dyAddShifted L d c H []
-  | L + 1, d + 1, c, H, a :: as => a :: dyAddShifted L d c H as
 
 lemma dyAddShifted_getD : ∀ (L d : ℕ) (c : ℤ × ℤ) (H acc : List (ℤ × ℤ)) (i : ℕ), i < L →
     (dyAddShifted L d c H acc).getD i (0, 0) =
@@ -581,14 +464,8 @@ lemma dyAddShifted_getD : ∀ (L d : ℕ) (c : ℤ × ℤ) (H acc : List (ℤ ×
   | L + 1, d + 1, c, H, _ :: as, i + 1, hi => by
       simpa [dyAddShifted] using dyAddShifted_getD L d c H as i (by omega)
 
-def dyMulSparse (L : ℕ) (P : List (ℕ × (ℤ × ℤ))) (H : List (ℤ × ℤ)) : List (ℤ × ℤ) :=
-  P.foldl (fun acc term => dyAddShifted L term.1 term.2 H acc) []
-
 noncomputable def polyOfSparseQ (Pq : List (ℕ × ℚ)) : Polynomial ℝ :=
   (Pq.map fun t => Polynomial.C (t.2 : ℝ) * Polynomial.X ^ t.1).sum
-
-def dySparseOfQ (Pq : List (ℕ × ℚ)) : List (ℕ × (ℤ × ℤ)) :=
-  Pq.map fun t => (t.1, dyOfRat t.2)
 
 lemma dyMulSparse_sound (L : ℕ) (Pq : List (ℕ × ℚ)) (H : List (ℤ × ℤ)) (Q : Polynomial ℝ)
     (hH : ∀ i < L, dyContains (H.getD i (0, 0)) (Q.coeff i)) :
@@ -644,21 +521,6 @@ lemma dyMulSparse_sound (L : ℕ) (Pq : List (ℕ × ℚ)) (H : List (ℤ × ℤ
   intro i hi
   have h0 := hfold Pq [] 0 (fun j _ => by simpa using dyContains_zero) i hi
   simpa [dyMulSparse, dySparseOfQ] using h0
-
-def dyRealRhoHornerAux (P : List (ℕ × (ℤ × ℤ))) : ℕ → List (ℤ × ℤ) → List (ℤ × ℤ) → List (ℤ × ℤ)
-  | _, [], H => H
-  | m, a :: rest, H =>
-      let H1 := dyMulSparse m P H
-      let H2 := dyMulSparse m P H1
-      dyRealRhoHornerAux P (m + 1) rest (a :: H2)
-
-def dyRealRhoCoeffs (K : ℕ) (Pq : List (ℕ × ℚ)) : List (ℤ × ℤ) :=
-  let P := dySparseOfQ Pq
-  match (dyAlphaSeq K).reverse with
-  | [] => []
-  | aK :: rest =>
-      let H := dyRealRhoHornerAux P 1 rest [aK]
-      dyMulSparse (K + 1) P H
 
 theorem dyRealRhoCoeffs_sound (K : ℕ) (Pq : List (ℕ × ℚ)) :
     ∀ n ≤ K, dyContains ((dyRealRhoCoeffs K Pq).getD n (0, 0))

@@ -10,54 +10,6 @@ namespace ComplexGrothendieckUB
 open Real Complex MeasureTheory Filter Topology Polynomial
 
 
-def dyZqRLit (k : Fin 9) : ℤ × ℤ := match k.val with
-  | 0 => (71113283506742892629775, 71113283506742892629776)
-  | 1 => (134325091068292130522908, 134325091068292130522909)
-  | 2 => (241785163922925834941235, 241785163922925834941236)
-  | 3 => (402975273204876391568725, 402975273204876391568726)
-  | 4 => (604462909807314587353088, 604462909807314587353088)
-  | 5 => (805950546409752783137450, 805950546409752783137451)
-  | 6 => (967140655691703339764940, 967140655691703339764941)
-  | 7 => (1074600728546337044183267, 1074600728546337044183268)
-  | _ => (1137812536107886282076400, 1137812536107886282076401)
-
-def dyZqRList : List (ℤ × ℤ) :=
-  [dyZqRLit 0, dyZqRLit 1, dyZqRLit 2, dyZqRLit 3, dyZqRLit 4,
-   dyZqRLit 5, dyZqRLit 6, dyZqRLit 7, dyZqRLit 8]
-
-def dyZqI1Pow2Lit (k : Fin 9) : ℤ × ℤ := match k.val with
-  | 0 => (1070882386925069441954259, 1070882386925069441954260)
-  | 1 => (955200647596744039274015, 955200647596744039274016)
-  | 2 => (773712524553362671811952, 773712524553362671811953)
-  | 3 => (537300364273168522091633, 537300364273168522091634)
-  | 4 => (302231454903657293676544, 302231454903657293676544)
-  | 5 => (134325091068292130522908, 134325091068292130522909)
-  | 6 => (48357032784585166988247, 48357032784585166988248)
-  | 7 => (14925010118699125613656, 14925010118699125613657)
-  | _ => (4183134323926052507633, 4183134323926052507634)
-
-def dyZqI1Pow4Lit (k : Fin 9) : ℤ × ℤ := match k.val with
-  | 0 => (948601699144698190796852, 948601699144698190796853)
-  | 1 => (754726437607303932265888, 754726437607303932265889)
-  | 2 => (495176015714152109959649, 495176015714152109959650)
-  | 3 => (238800161899186009818503, 238800161899186009818504)
-  | 4 => (75557863725914323419136, 75557863725914323419136)
-  | 5 => (14925010118699125613656, 14925010118699125613657)
-  | 6 => (1934281311383406679529, 1934281311383406679530)
-  | 7 => (184259384181470686588, 184259384181470686589)
-  | _ => (14474513231578036358, 14474513231578036359)
-
-def dyZqI1Pow6Lit (k : Fin 9) : ℤ × ℤ := match k.val with
-  | 0 => (840283858065891822989599, 840283858065891822989600)
-  | 1 => (596327061813178415617492, 596327061813178415617493)
-  | 2 => (316912650057057350374175, 316912650057057350374176)
-  | 3 => (106133405288527115474890, 106133405288527115474891)
-  | 4 => (18889465931478580854784, 18889465931478580854784)
-  | 5 => (1658334457633236179295, 1658334457633236179296)
-  | 6 => (77371252455336267181, 77371252455336267182)
-  | 7 => (2274807212116922056, 2274807212116922057)
-  | _ => (50084820870512236, 50084820870512237)
-
 private lemma dyZqRLit_eq : ∀ k : Fin 9, dyZqRLit k = dyOfRat (((2 : ℚ) ^ k.val / 16) / (1 + (2 : ℚ) ^ k.val / 16)) := by
   decide +kernel
 private lemma dyZqI1Pow2Lit_eq : ∀ k : Fin 9, dyZqI1Pow2Lit k = dyOfRat ((1 / (1 + (2 : ℚ) ^ k.val / 16)) ^ 2) := by
@@ -65,6 +17,12 @@ private lemma dyZqI1Pow2Lit_eq : ∀ k : Fin 9, dyZqI1Pow2Lit k = dyOfRat ((1 / 
 private lemma dyZqI1Pow4Lit_eq : ∀ k : Fin 9, dyZqI1Pow4Lit k = dyOfRat ((1 / (1 + (2 : ℚ) ^ k.val / 16)) ^ 4) := by
   decide +kernel
 private lemma dyZqI1Pow6Lit_eq : ∀ k : Fin 9, dyZqI1Pow6Lit k = dyOfRat ((1 / (1 + (2 : ℚ) ^ k.val / 16)) ^ 6) := by
+  decide +kernel
+private lemma dyZqPsi1ZeroLit_eq : ∀ k : Fin 9, dyZqPsi1ZeroLit k = dyOfRat (2 / (1 + (2 : ℚ) ^ k.val / 16) ^ 3) := by
+  decide +kernel
+private lemma dyZqPsi2ZeroLit_eq : ∀ k : Fin 9, dyZqPsi2ZeroLit k = dyOfRat (6 / (1 + (2 : ℚ) ^ k.val / 16) ^ 4) := by
+  decide +kernel
+private lemma dyZqPsi2OneLit_eq : ∀ k : Fin 9, dyZqPsi2OneLit k = dyOfRat ((6 * ((2 : ℚ) ^ k.val / 16) - 6) / (1 + (2 : ℚ) ^ k.val / 16) ^ 5) := by
   decide +kernel
 
 lemma dyZqRLit_sound (k : Fin 9) : dyContains (dyZqRLit k) (zqLam k / (1 + zqLam k)) := by
@@ -92,30 +50,8 @@ lemma dyZqI1Pow6Lit_sound (k : Fin 9) : dyContains (dyZqI1Pow6Lit k) ((1 / (1 + 
     unfold zqLam; push_cast; rfl
   rwa [heq] at h
 
-def dyOfInt (m : ℤ) : ℤ × ℤ := (m * dyScale, m * dyScale)
-
 lemma dyOfInt_sound (m : ℤ) : dyContains (dyOfInt m) (m : ℝ) := by
   simp [dyContains, dyOfInt]
-
-def dyZqPsiTriple (k : Fin 9) (n : ℕ) (rPrev2 rPrev1 rCur : ℤ × ℤ) :
-    (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ) :=
-  let lam : ℚ := (2 : ℚ) ^ k.val / 16
-  let p0 := dyMul rCur (dyZqI1Pow2Lit k)
-  let p1 := match n with
-    | 0 => dyOfRat (2 / (1 + lam) ^ 3)
-    | m + 1 =>
-        let q1 := dySub (dyScaleInt 2 (dyZqLamLit k)) (dyOfInt ((m + 1 : ℕ) : ℤ))
-        dyMul q1 (dyMul rPrev1 (dyZqI1Pow4Lit k))
-  let p2 := match n with
-    | 0 => dyOfRat (6 / (1 + lam) ^ 4)
-    | 1 => dyOfRat ((6 * lam - 6) / (1 + lam) ^ 5)
-    | m + 2 =>
-        let m2 : ℤ := ((m + 2 : ℕ) : ℤ)
-        let m1 : ℤ := ((m + 1 : ℕ) : ℤ)
-        let q2 := dyAdd (dySub (dyScaleInt 3 (dyDivPosInt 2 (dyZq4Lam2Lit k)))
-          (dyScaleInt (6 * m2) (dyZqLamLit k))) (dyOfInt (m2 * m1))
-        dyMul q2 (dyMul rPrev2 (dyZqI1Pow6Lit k))
-  (p0, p1, p2)
 
 lemma dyZqPsiTriple_sound (k : Fin 9) (n : ℕ) {rPrev2 rPrev1 rCur : ℤ × ℤ}
     (hcur : dyContains rCur ((zqLam k / (1 + zqLam k)) ^ n))
@@ -135,7 +71,7 @@ lemma dyZqPsiTriple_sound (k : Fin 9) (n : ℕ) {rPrev2 rPrev1 rCur : ℤ × ℤ
       have h := dyOfRat_sound (2 / (1 + (2 : ℚ) ^ k.val / 16) ^ 3)
       have heq : ((2 / (1 + (2 : ℚ) ^ k.val / 16) ^ 3 : ℚ) : ℝ) = psi1 (zqLam k) 0 := by
         unfold psi1 zqLam; push_cast; rfl
-      rw [heq] at h; simpa [dyZqPsiTriple] using h
+      rw [heq] at h; simpa [dyZqPsiTriple, dyZqPsi1ZeroLit_eq k] using h
     | succ m =>
       have hp := h1 (by omega)
       simp only [Nat.add_sub_cancel] at hp
@@ -151,14 +87,14 @@ lemma dyZqPsiTriple_sound (k : Fin 9) (n : ℕ) {rPrev2 rPrev1 rCur : ℤ × ℤ
       have h := dyOfRat_sound (6 / (1 + (2 : ℚ) ^ k.val / 16) ^ 4)
       have heq : ((6 / (1 + (2 : ℚ) ^ k.val / 16) ^ 4 : ℚ) : ℝ) = psi2 (zqLam k) 0 := by
         unfold psi2 zqLam; push_cast; rfl
-      rw [heq] at h; simpa [dyZqPsiTriple] using h
+      rw [heq] at h; simpa [dyZqPsiTriple, dyZqPsi2ZeroLit_eq k] using h
     | succ m =>
       cases m with
       | zero =>
         have h := dyOfRat_sound ((6 * ((2 : ℚ) ^ k.val / 16) - 6) / (1 + (2 : ℚ) ^ k.val / 16) ^ 5)
         have heq : (((6 * ((2 : ℚ) ^ k.val / 16) - 6) / (1 + (2 : ℚ) ^ k.val / 16) ^ 5 : ℚ) : ℝ) = psi2 (zqLam k) 1 := by
           unfold psi2 zqLam; push_cast; rfl
-        rw [heq] at h; simpa [dyZqPsiTriple] using h
+        rw [heq] at h; simpa [dyZqPsiTriple, dyZqPsi2OneLit_eq k] using h
       | succ m' =>
         have hp := h2 (by omega)
         have hsub : m' + 1 + 1 - 2 = m' := by omega
@@ -174,19 +110,6 @@ lemma dyZqPsiTriple_sound (k : Fin 9) (n : ℕ) {rPrev2 rPrev1 rCur : ℤ × ℤ
           rw [div_pow, one_div, inv_pow, pow_add]; field_simp [h1l]; ring
         rw [heq] at h
         exact h
-
-def dyZqCoeffPair (cre cim : Fin 28 → ℤ × ℤ) (n : ℕ) (psiC : ℤ × ℤ)
-    (rP2 rP1 rC : List (ℤ × ℤ)) : (ℤ × ℤ) × (ℤ × ℤ) :=
-  let init : (ℤ × ℤ) × (ℤ × ℤ) := (dyMul (cre 0) psiC, dyMul (cim 0) psiC)
-  (List.finRange 9).foldl (fun acc k =>
-    let tri := dyZqPsiTriple k n (rP2.getD k.val (0, 0)) (rP1.getD k.val (0, 0)) (rC.getD k.val (0, 0))
-    let p0 := tri.1; let p1 := tri.2.1; let p2 := tri.2.2
-    let i1 : Fin 28 := ⟨1 + k.val, by omega⟩
-    let i2 : Fin 28 := ⟨10 + k.val, by omega⟩
-    let i3 : Fin 28 := ⟨19 + k.val, by omega⟩
-    let rAcc := dyAdd acc.1 (dyAdd (dyMul (cre i1) p0) (dyAdd (dyMul (cre i2) p1) (dyMul (cre i3) p2)))
-    let iAcc := dyAdd acc.2 (dyAdd (dyMul (cim i1) p0) (dyAdd (dyMul (cim i2) p1) (dyMul (cim i3) p2)))
-    (rAcc, iAcc)) init
 
 lemma dyZqCoeffPair_sound (cre cim : Fin 28 → ℚ) (cRe cIm : Fin 28 → ℤ × ℤ)
     (hcRe : ∀ i, dyContains (cRe i) (cre i : ℝ)) (hcIm : ∀ i, dyContains (cIm i) (cim i : ℝ))
@@ -280,27 +203,6 @@ lemma dyZqCoeffPair_sound (cre cim : Fin 28 → ℚ) (cRe cIm : Fin 28 → ℤ �
       hidx1, hidx2, hidx3]; ring
   rw [hre_eq, him_eq]
   exact hmain
-
-def dyZqSeriesAux (cfRe cfIm cgRe cgIm : Fin 28 → ℤ × ℤ) (rStep : List (ℤ × ℤ))
-    (n : ℕ) (psiRatCur : ℤ × ℤ) (rP2 rP1 rC : List (ℤ × ℤ)) : ℕ → List (ℤ × ℤ)
-  | 0 =>
-      let psiC := dyMul dySqrtPi psiRatCur
-      let uf := dyZqCoeffPair cfRe cfIm n psiC rP2 rP1 rC
-      let ug := dyZqCoeffPair cgRe cgIm n psiC rP2 rP1 rC
-      let qn := dyScaleInt ((n + 1 : ℕ) : ℤ) (dyAdd (dyMul uf.1 ug.1) (dyMul uf.2 ug.2))
-      [qn]
-  | rem + 1 =>
-      let psiC := dyMul dySqrtPi psiRatCur
-      let uf := dyZqCoeffPair cfRe cfIm n psiC rP2 rP1 rC
-      let ug := dyZqCoeffPair cgRe cgIm n psiC rP2 rP1 rC
-      let qn := dyScaleInt ((n + 1 : ℕ) : ℤ) (dyAdd (dyMul uf.1 ug.1) (dyMul uf.2 ug.2))
-      let psiRatNxt := dyDivPosInt (2 * ((n + 2 : ℕ) : ℤ)) (dyScaleInt (2 * (n : ℤ) + 1) psiRatCur)
-      let rNxt := List.zipWith dyMul rC rStep
-      qn :: dyZqSeriesAux cfRe cfIm cgRe cgIm rStep (n + 1) psiRatNxt rP1 rC rNxt rem
-
-def dyZqSeriesCoeffsDy (cfRe cfIm cgRe cgIm : Fin 28 → ℤ × ℤ) (N : ℕ) : List (ℤ × ℤ) :=
-  let ones : List (ℤ × ℤ) := List.replicate 9 (dyScale, dyScale)
-  dyZqSeriesAux cfRe cfIm cgRe cgIm dyZqRList 0 (dyOfRat (1 / 2)) ones ones ones N
 
 private lemma zipWith_dyMul_getD : ∀ (l1 l2 : List (ℤ × ℤ)) (i : ℕ), i < l1.length → i < l2.length →
     (List.zipWith dyMul l1 l2).getD i (0, 0) = dyMul (l1.getD i (0, 0)) (l2.getD i (0, 0))

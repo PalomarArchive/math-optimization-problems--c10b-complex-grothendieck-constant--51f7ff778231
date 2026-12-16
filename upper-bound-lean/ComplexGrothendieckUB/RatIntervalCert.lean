@@ -3,6 +3,7 @@ module
 public import ComplexGrothendieckUB.CauchyEstimate
 public import ComplexGrothendieckUB.ZeroQuadBranch
 public import ComplexGrothendieckUB.DiskInterval
+public import ComplexGrothendieckUB.DyadicCoreRat
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 
@@ -124,11 +125,6 @@ lemma ivlPow64_sound {a : ℚ × ℚ} {x : ℝ} (hx : 0 ≤ x) (ha : ivlContains
   have heq : (((((x ^ 2) ^ 2) ^ 2) ^ 2) ^ 2) ^ 2 = x ^ 64 := by ring
   rwa [heq] at h64
 
-
-def piLoQ : ℚ := 3141592653589793 / 1000000000000000
-def piHiQ : ℚ := 3141592653589794 / 1000000000000000
-def sqrtPiLoQ : ℚ := 1772453850905515 / 1000000000000000
-def sqrtPiHiQ : ℚ := 1772453850905517 / 1000000000000000
 
 theorem pi_ivl_contains : ivlContains (piLoQ, piHiQ) Real.pi := by
   unfold ivlContains piLoQ piHiQ

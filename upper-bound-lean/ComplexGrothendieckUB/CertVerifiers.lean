@@ -10,42 +10,6 @@ namespace ComplexGrothendieckUB
 open Real Complex MeasureTheory Filter Topology Polynomial
 
 
-def dyCosC2 : ℤ × ℤ := dyOfRat (-1 / 2)
-def dyCosC4 : ℤ × ℤ := dyOfRat (1 / 24)
-def dyCosC6 : ℤ × ℤ := dyOfRat (-1 / 720)
-def dyCosC8 : ℤ × ℤ := dyOfRat (1 / 40320)
-def dyCosC10 : ℤ × ℤ := dyOfRat (-1 / 3628800)
-def dyCosC12 : ℤ × ℤ := dyOfRat (1 / 479001600)
-def dyCosC14 : ℤ × ℤ := dyOfRat (-1 / 87178291200)
-def dyCosC16 : ℤ × ℤ := dyOfRat (1 / 20922789888000)
-
-def dyCosIvlAt (k : ℕ) (a b : ℚ) (q : ℤ) : ℤ × ℤ :=
-  let m : ℚ := (a + b) / 2
-  let h : ℚ := (b - a) / 2
-  let r := dySub (dyOfRat ((k : ℚ) * m)) (dyScaleInt (2 * q) dyPi)
-  let s1 := dySq r
-  let s2 := dySqNonneg s1
-  let s3 := dyMul s1 s2
-  let s4 := dySqNonneg s2
-  let s5 := dyMul s1 s4
-  let s6 := dyMul s2 s4
-  let s7 := dyMul s3 s4
-  let s8 := dySqNonneg s4
-  let base :=
-    dyAdd (dyScale, dyScale)
-    (dyAdd (dyMul dyCosC2 s1)
-    (dyAdd (dyMul dyCosC4 s2)
-    (dyAdd (dyMul dyCosC6 s3)
-    (dyAdd (dyMul dyCosC8 s4)
-    (dyAdd (dyMul dyCosC10 s5)
-    (dyAdd (dyMul dyCosC12 s6)
-      (dyMul dyCosC14 s7)))))))
-  let err16 := dyMul dyCosC16 s8
-  let lip := (dyOfRat ((k : ℚ) * h)).2
-  let lo := max (-dyScale) (base.1 - lip)
-  let hi := min dyScale (base.2 + err16.2 + lip)
-  (lo, hi)
-
 theorem dyCosIvlAt_sound (k : ℕ) {a b : ℚ} (q : ℤ) {θ : ℝ}
     (hθ : (a : ℝ) ≤ θ ∧ θ ≤ (b : ℝ)) :
     dyContains (dyCosIvlAt k a b q) (Real.cos ((k : ℝ) * θ)) := by
@@ -162,13 +126,6 @@ theorem dyCosIvlAt_sound (k : ℕ) {a b : ℚ} (q : ℤ) {θ : ℝ}
   · exact max_le (by linarith) (by linarith)
   · exact le_min (by linarith) (by linarith)
 
-def dyEvalCosSum : List (ℕ × (ℤ × ℤ)) → List ℤ → ℚ → ℚ → ℤ × ℤ
-  | [], _, _, _ => (0, 0)
-  | (k, val) :: rest, q :: qrest, a, b =>
-      dyAdd (dyMul val (dyCosIvlAt k a b q)) (dyEvalCosSum rest qrest a b)
-  | (k, val) :: rest, [], a, b =>
-      dyAdd (dyMul val (dyCosIvlAt k a b 0)) (dyEvalCosSum rest [] a b)
-
 noncomputable def evalCosSumReal : List (ℕ × ℚ) → ℝ → ℝ
   | [], _ => 0
   | (k, val) :: rest, θ => (val : ℝ) * Real.cos ((k : ℝ) * θ) + evalCosSumReal rest θ
@@ -185,14 +142,6 @@ lemma dyEvalCosSum_sound (cs : List (ℕ × ℚ)) (qs : List ℤ) {a b : ℚ}
       exact dyAdd_sound (dyMul_sound (dyOfRat_sound val) (dyCosIvlAt_sound k 0 hθ)) (ih [])
     | cons q qtl =>
       exact dyAdd_sound (dyMul_sound (dyOfRat_sound val) (dyCosIvlAt_sound k q hθ)) (ih qtl)
-
-def checkDyCosCover (csDy : List (ℕ × (ℤ × ℤ))) (Bhi : ℤ) (cur target : ℚ) :
-    List (ℚ × ℚ × List ℤ) → Bool
-  | [] => decide (target ≤ cur)
-  | (a, b, qs) :: rest =>
-      decide (a ≤ cur) && decide (a ≤ b) &&
-        decide ((dyEvalCosSum csDy qs a b).2 ≤ Bhi) &&
-        checkDyCosCover csDy Bhi b target rest
 
 theorem checkDyRealRhoCosCover_sound (cs : List (ℕ × ℚ)) (B : ℚ) (cover : List (ℚ × ℚ × List ℤ))
     (hok : checkDyCosCover (cs.map fun t => (t.1, dyOfRat t.2)) (dyOfRat B).1 0 piHiQ cover = true) :
@@ -223,17 +172,6 @@ theorem checkDyRealRhoCosCover_sound (cs : List (ℕ × ℚ)) (B : ℚ) (cover :
       exact le_of_mul_le_mul_right (hdy.2.trans (hBR.trans hBlo)) dyScale_posR
     · push Not at hθb
       exact ih b target hrest θ hθb.le hhi
-
-def cosTermsRaw (Pq : List (ℕ × ℚ)) (R : ℚ) : List (ℕ × ℚ) :=
-  Pq.flatMap fun t1 => Pq.map fun t2 => (t1.1 + t2.1 + 1, t1.2 * t2.2 * R ^ (t1.1 + t2.1 + 1))
-
-def insertCosTerm (k : ℕ) (v : ℚ) : List (ℕ × ℚ) → List (ℕ × ℚ)
-  | [] => [(k, v)]
-  | (k', v') :: rest => if k = k' then (k', v + v') :: rest else (k', v') :: insertCosTerm k v rest
-
-def mergeCosTerms : List (ℕ × ℚ) → List (ℕ × ℚ)
-  | [] => []
-  | (k, v) :: rest => insertCosTerm k v (mergeCosTerms rest)
 
 lemma evalCosSumReal_insert (k : ℕ) (v : ℚ) (l : List (ℕ × ℚ)) (θ : ℝ) :
     evalCosSumReal (insertCosTerm k v l) θ = (v : ℝ) * Real.cos ((k : ℝ) * θ) + evalCosSumReal l θ := by
@@ -353,28 +291,6 @@ theorem checkDyRealRhoSphere_sound (Pq : List (ℕ × ℚ)) (R B : ℚ) (cover :
     exact hcos (-θ0) (by linarith) (by linarith)
 
 
-def dyZqLamLit (k : Fin 9) : ℤ × ℤ := match k.val with
-  | 0 => (75557863725914323419136, 75557863725914323419136)
-  | 1 => (151115727451828646838272, 151115727451828646838272)
-  | 2 => (302231454903657293676544, 302231454903657293676544)
-  | 3 => (604462909807314587353088, 604462909807314587353088)
-  | 4 => (1208925819614629174706176, 1208925819614629174706176)
-  | 5 => (2417851639229258349412352, 2417851639229258349412352)
-  | 6 => (4835703278458516698824704, 4835703278458516698824704)
-  | 7 => (9671406556917033397649408, 9671406556917033397649408)
-  | _ => (19342813113834066795298816, 19342813113834066795298816)
-
-def dyZq4Lam2Lit (k : Fin 9) : ℤ × ℤ := match k.val with
-  | 0 => (18889465931478580854784, 18889465931478580854784)
-  | 1 => (75557863725914323419136, 75557863725914323419136)
-  | 2 => (302231454903657293676544, 302231454903657293676544)
-  | 3 => (1208925819614629174706176, 1208925819614629174706176)
-  | 4 => (4835703278458516698824704, 4835703278458516698824704)
-  | 5 => (19342813113834066795298816, 19342813113834066795298816)
-  | 6 => (77371252455336267181195264, 77371252455336267181195264)
-  | 7 => (309485009821345068724781056, 309485009821345068724781056)
-  | _ => (1237940039285380274899124224, 1237940039285380274899124224)
-
 private lemma dyZqLamLit_eq : ∀ k : Fin 9, dyZqLamLit k = dyOfRat ((2 : ℚ) ^ k.val / 16) := by
   decide +kernel
 
@@ -392,18 +308,6 @@ lemma dyZq4Lam2Lit_sound (k : Fin 9) : dyContains (dyZq4Lam2Lit k) (4 * zqLam k 
   have heq : ((4 * ((2 : ℚ) ^ k.val / 16) * ((2 : ℚ) ^ k.val / 16) : ℚ) : ℝ) = 4 * zqLam k ^ 2 := by
     unfold zqLam; push_cast; ring
   rwa [heq] at h
-
-def dyExpNegUnit (y : ℤ × ℤ) : ℤ × ℤ :=
-  let y2 := dySqNonneg y
-  let y3 := dyMul y y2
-  let y4 := dySqNonneg y2
-  let y5 := dyMul y y4
-  let y6 := dyMul y2 y4
-  let y7 := dyMul y y6
-  let t6 := dyAdd (dySub (dyAdd (dySub (dyAdd (dySub (dyScale, dyScale) y) (dyDivPosInt 2 y2))
-    (dyDivPosInt 6 y3)) (dyDivPosInt 24 y4)) (dyDivPosInt 120 y5)) (dyDivPosInt 720 y6)
-  let t7 := dySub t6 (dyDivPosInt 5040 y7)
-  (intMax 0 t7.1, t6.2)
 
 lemma dyExpNegUnit_sound {y : ℤ × ℤ} {x : ℝ} (hx0 : 0 ≤ x) (hy : dyContains y x) :
     dyContains (dyExpNegUnit y) (Real.exp (-x)) := by
@@ -448,20 +352,6 @@ lemma dyExpNegUnit_sound {y : ℤ × ℤ} {x : ℝ} (hx0 : 0 ≤ x) (hy : dyCont
       push_cast; exact hhiR
     exact (mul_le_mul_of_nonneg_right heq6 hS.le).trans ht6.2
 
-def dyZqExpPtList (tDy : ℤ × ℤ) : List (ℤ × ℤ) :=
-  let y := dyDivPosInt 1024 (dySqNonneg tDy)
-  let e0 := dyExpNegUnit y
-  let u0 := dyPow64 e0
-  let u1 := dySqNonneg u0
-  let u2 := dySqNonneg u1
-  let u3 := dySqNonneg u2
-  let u4 := dySqNonneg u3
-  let u5 := dySqNonneg u4
-  let u6 := dySqNonneg u5
-  let u7 := dySqNonneg u6
-  let u8 := dySqNonneg u7
-  [u0, u1, u2, u3, u4, u5, u6, u7, u8]
-
 lemma dyZqExpPtList_sound {tDy : ℤ × ℤ} {t : ℝ} (ht0 : 0 ≤ t) (ht : dyContains tDy t) (k : Fin 9) :
     dyContains ((dyZqExpPtList tDy).getD k.val (0, 0)) (Real.exp (-zqLam k * t ^ 2)) := by
   have hy : dyContains (dyDivPosInt 1024 (dySqNonneg tDy)) (t ^ 2 / 1024) := by
@@ -499,11 +389,6 @@ lemma dyZqExpPtList_sound {tDy : ℤ × ℤ} {t : ℝ} (ht0 : 0 ≤ t) (ht : dyC
   · convert hu6 using 2; unfold zqLam; norm_num
   · convert hu7 using 2; unfold zqLam; norm_num
   · convert hu8 using 2; unfold zqLam; norm_num
-
-def dyZipExpIvl : List (ℤ × ℤ) → List (ℤ × ℤ) → List (ℤ × ℤ)
-  | [], _ => []
-  | _, [] => []
-  | p :: ps, q :: qs => (p.1, q.2) :: dyZipExpIvl ps qs
 
 lemma dyZipExpIvl_getD : ∀ (l1 l2 : List (ℤ × ℤ)) (i : ℕ), i < l1.length → i < l2.length →
     (dyZipExpIvl l1 l2).getD i (0, 0) = ((l1.getD i (0, 0)).1, (l2.getD i (0, 0)).2)
@@ -565,23 +450,6 @@ lemma sum_fin28_eq {M : Type*} [AddCommMonoid M] (f : Fin 28 → M) :
   have hg0 : g 0 = f 0 := by simp [g]
   rw [hg0, Finset.sum_add_distrib, Finset.sum_add_distrib]
   simp only [add_assoc]
-
-def dyZqRadialReImAt (cRe cIm : Fin 28 → ℤ × ℤ) (t1 : ℤ × ℤ) (eList : List (ℤ × ℤ)) : (ℤ × ℤ) × (ℤ × ℤ) :=
-  let t2 := dySqNonneg t1
-  let t3 := dyMul t1 t2
-  let t5 := dyMul t3 t2
-  let step : (ℤ × ℤ) × (ℤ × ℤ) → Fin 9 → (ℤ × ℤ) × (ℤ × ℤ) := fun acc k =>
-    let uk := eList.getD k.val (0, 0)
-    let b1 := dyMul t1 uk
-    let b3 := dyMul t3 uk
-    let b5 := dyMul t5 uk
-    let i1 : Fin 28 := ⟨1 + k.val, by omega⟩
-    let i2 : Fin 28 := ⟨10 + k.val, by omega⟩
-    let i3 : Fin 28 := ⟨19 + k.val, by omega⟩
-    let rAcc := dyAdd acc.1 (dyAdd (dyMul (cRe i1) b1) (dyAdd (dyMul (cRe i2) b3) (dyMul (cRe i3) b5)))
-    let iAcc := dyAdd acc.2 (dyAdd (dyMul (cIm i1) b1) (dyAdd (dyMul (cIm i2) b3) (dyMul (cIm i3) b5)))
-    (rAcc, iAcc)
-  (List.finRange 9).foldl step (cRe 0, cIm 0)
 
 lemma dyZqRadialReImAt_sound (cre cim : Fin 28 → ℚ) (cRe cIm : Fin 28 → ℤ × ℤ)
     (hcRe : ∀ i, dyContains (cRe i) (cre i : ℝ)) (hcIm : ∀ i, dyContains (cIm i) (cim i : ℝ))
@@ -802,59 +670,6 @@ lemma hasDerivAt_zqBasis1 {p : ℕ} (hp : p = 1 ∨ p = 3 ∨ p = 5) (lam t : �
       rw [heq]; convert h using 1; norm_num; ring
     have hm := hpoly.fun_mul hexp
     convert hm using 1; norm_num; ring
-
-def dyZqRadialD2With (cRe cIm : Fin 28 → ℤ × ℤ) (t1 : ℤ × ℤ) (eList : List (ℤ × ℤ)) :
-    ((ℤ × ℤ) × (ℤ × ℤ)) × ((ℤ × ℤ) × (ℤ × ℤ)) :=
-  let t2 := dySqNonneg t1
-  let t3 := dyMul t1 t2
-  let t5 := dyMul t3 t2
-  let t7 := dyMul t5 t2
-  let step : ((ℤ × ℤ) × (ℤ × ℤ)) × ((ℤ × ℤ) × (ℤ × ℤ)) → Fin 9 →
-      ((ℤ × ℤ) × (ℤ × ℤ)) × ((ℤ × ℤ) × (ℤ × ℤ)) := fun acc k =>
-    let lam := dyZqLamLit k
-    let lam2 := dyZq4Lam2Lit k
-    let uk := eList.getD k.val (0, 0)
-    let b1 := dyMul t1 uk
-    let b3 := dyMul t3 uk
-    let b5 := dyMul t5 uk
-    let b7 := dyMul t7 uk
-    let d2_1 := dySub (dyMul lam2 b3) (dyScaleInt 6 (dyMul lam b1))
-    let d2_3 := dyAdd (dySub (dyScaleInt 6 b1) (dyScaleInt 14 (dyMul lam b3))) (dyMul lam2 b5)
-    let d2_5 := dyAdd (dySub (dyScaleInt 20 b3) (dyScaleInt 22 (dyMul lam b5))) (dyMul lam2 b7)
-    let i1 : Fin 28 := ⟨1 + k.val, by omega⟩
-    let i2 : Fin 28 := ⟨10 + k.val, by omega⟩
-    let i3 : Fin 28 := ⟨19 + k.val, by omega⟩
-    let r0 := dyAdd acc.1.1 (dyAdd (dyMul (cRe i1) b1) (dyAdd (dyMul (cRe i2) b3) (dyMul (cRe i3) b5)))
-    let i0 := dyAdd acc.1.2 (dyAdd (dyMul (cIm i1) b1) (dyAdd (dyMul (cIm i2) b3) (dyMul (cIm i3) b5)))
-    let r2 := dyAdd acc.2.1 (dyAdd (dyMul (cRe i1) d2_1) (dyAdd (dyMul (cRe i2) d2_3) (dyMul (cRe i3) d2_5)))
-    let i2' := dyAdd acc.2.2 (dyAdd (dyMul (cIm i1) d2_1) (dyAdd (dyMul (cIm i2) d2_3) (dyMul (cIm i3) d2_5)))
-    ((r0, i0), (r2, i2'))
-  (List.finRange 9).foldl step ((cRe 0, cIm 0), ((0, 0), (0, 0)))
-
-def dyZqNormSqAt (cRe cIm : Fin 28 → ℤ × ℤ) (tDy : ℤ × ℤ) (eList : List (ℤ × ℤ)) : ℤ :=
-  let res := dyZqRadialReImAt cRe cIm tDy eList
-  (dyAdd (dySq res.1) (dySq res.2)).2
-
-def checkDyZqChordGridAux (cRe cIm : Fin 28 → ℤ × ℤ) (tEnd : ℚ)
-    (cur : ℚ) (curDy : ℤ × ℤ) (eCur : List (ℤ × ℤ)) (nCurHi : ℤ) : List ℚ → Bool
-  | [] => decide (tEnd ≤ cur)
-  | b :: rest =>
-      let bDy := dyOfRat b
-      let eB := dyZqExpPtList bDy
-      let nbHi := dyZqNormSqAt cRe cIm bDy eB
-      let eIvl := dyZipExpIvl eB eCur
-      let d2 := dyZqRadialD2With cRe cIm (curDy.1, bDy.2) eIvl
-      let n2Lo := 2 * (dyAdd (dyMul d2.1.1 d2.2.1) (dyMul d2.1.2 d2.2.2)).1
-      let K := intMax 0 (-n2Lo)
-      let h2 := (dyDivPosInt 8 (dySqNonneg (dySub bDy curDy))).2
-      let corr := dyHi (K * h2)
-      decide (cur ≤ b) && intLe (intMax nCurHi nbHi + corr) dyScale &&
-        checkDyZqChordGridAux cRe cIm tEnd b bDy eB nbHi rest
-
-def checkDyZqChordGridRange (cRe cIm : Fin 28 → ℤ × ℤ) (tStart tEnd : ℚ) (grid : List ℚ) : Bool :=
-  let sDy := dyOfRat tStart
-  let eS := dyZqExpPtList sDy
-  checkDyZqChordGridAux cRe cIm tEnd tStart sDy eS (dyZqNormSqAt cRe cIm sDy eS) grid
 
 private lemma intLe_true_le {x y : ℤ} (h : intLe x y = true) : x ≤ y := by
   unfold intLe at h
@@ -1235,21 +1050,6 @@ theorem checkDyZqChordGridRange_sound (cre cim : Fin 28 → ℚ) (cRe cIm : Fin 
     · push Not at htb
       exact ih b (dyZqNormSqAt cRe cIm (dyOfRat b) (dyZqExpPtList (dyOfRat b))) hb0 (hpt_hi b hb0) hrest t htb.le hhi
 
-def dyZqTail24Step (cN : Fin 28 → ℚ) (acc : ℤ × ℤ) (k : Fin 9) : ℤ × ℤ :=
-  let lam : ℚ := (2 : ℚ) ^ k.val / 16
-  let inv64 := dyPow64 (dyOfRat (1 / (1 + 9 * lam)))
-  let i1 : Fin 28 := ⟨1 + k.val, by omega⟩
-  let i2 : Fin 28 := ⟨10 + k.val, by omega⟩
-  let i3 : Fin 28 := ⟨19 + k.val, by omega⟩
-  let lin := dyOfRat (cN i1 * 24 + cN i2 * 24 ^ 3 + cN i3 * 24 ^ 5)
-  dyAdd acc (dyMul lin inv64)
-
-def checkDyZqTail24 (cre cim cN : Fin 28 → ℚ) : Bool :=
-  let hNorms := (List.finRange 28).all fun i =>
-    decide (0 ≤ cN i) && decide (cre i * cre i + cim i * cim i ≤ cN i * cN i)
-  let tailSum : ℤ × ℤ := (List.finRange 9).foldl (dyZqTail24Step cN) (dyOfRat (cN 0))
-  hNorms && decide (tailSum.2 ≤ dyScale)
-
 theorem checkDyZqTail24_sound (cre cim cN : Fin 28 → ℚ)
     (hok : checkDyZqTail24 cre cim cN = true) :
     (∀ i : Fin 28, 0 ≤ cN i ∧ ‖mkZqC cre cim i‖ ≤ (cN i : ℝ)) ∧
@@ -1363,31 +1163,6 @@ theorem checkDyZqDisk_sound (cre cim cN : Fin 28 → ℚ) (cRe cIm : Fin 28 → 
     · push Not at ht24
       exact (checkDyZqTail24_sound cre cim cN htail).2 t ht24
 
-
-def dyZqExpBound361Step (cN : Fin 28 → ℚ) (acc : ℤ × ℤ) (k : Fin 9) : ℤ × ℤ :=
-  let lam : ℚ := (2 : ℚ) ^ k.val / 16
-  let rDy := dyOfRat (lam / (1 + lam))
-  let r359 := dyPow rDy 359
-  let r360 := dyMul r359 rDy
-  let r361 := dyMul r360 rDy
-  let i12 := dyOfRat ((1 / (1 + lam)) ^ 2)
-  let i14 := dyOfRat ((1 / (1 + lam)) ^ 4)
-  let i16 := dyOfRat ((1 / (1 + lam)) ^ 6)
-  let t0 := dyMul (dyOfRat (cN ⟨1 + k.val, by omega⟩)) (dyMul r361 i12)
-  let t1 := dyScaleInt 361 (dyMul (dyOfRat (cN ⟨10 + k.val, by omega⟩)) (dyMul r360 i14))
-  let t2 := dyScaleInt 130321 (dyMul (dyOfRat (cN ⟨19 + k.val, by omega⟩)) (dyMul r359 i16))
-  dyAdd acc (dyAdd t0 (dyAdd t1 t2))
-
-def dyZqExpBound361 (cN : Fin 28 → ℚ) : ℤ × ℤ :=
-  (List.finRange 9).foldl (dyZqExpBound361Step cN) (0, 0)
-
-def dyZqTailBound361Q (cfN cgN : Fin 28 → ℚ) : ℚ :=
-  let ef := dyZqExpBound361 cfN
-  let eg := dyZqExpBound361 cgN
-  let tot := dyScaleInt 25
-    (dyAdd (dyAdd (dyMul (dyOfRat (cfN 0)) eg) (dyMul (dyOfRat (cgN 0)) ef))
-      (dyScaleInt 362 (dyMul ef eg)))
-  (max 0 tot.2 : ℚ) / (dyScale : ℚ)
 
 lemma dyZqTailBound361Q_nonneg (cfN cgN : Fin 28 → ℚ) : 0 ≤ dyZqTailBound361Q cfN cgN := by
   unfold dyZqTailBound361Q
@@ -1744,5 +1519,85 @@ theorem zeroQuad_tail_361 (cf cg : Fin 28 → ℂ) (cfN cgN : Fin 28 → ℚ)
   have h2 := hM0_dy.2
   push_cast at h2
   exact h2.trans (by exact_mod_cast le_max_right (0 : ℤ) _)
+
+private theorem dyOfRat_mkRat_512 (k : ℤ) : dyOfRat (mkRat k 512) = dyOfGrid512 k := by
+  set q : ℚ := mkRat k 512
+  have hden_pos : (0 : ℤ) < (q.den : ℤ) := by exact_mod_cast q.pos
+  have hden_ne : (q.den : ℤ) ≠ 0 := by omega
+  have hnum_mul : q.num * 512 = k * (q.den : ℤ) := by
+    have hqR : ((q.num : ℝ) / (q.den : ℝ)) = (k : ℝ) / 512 := by
+      have h1 : (q : ℝ) = (q.num : ℝ) / (q.den : ℝ) := Rat.cast_def q
+      have h2 : (q : ℝ) = (k : ℝ) / 512 := by
+        dsimp only [q]
+        rw [Rat.mkRat_eq_div]
+        push_cast
+        rfl
+      linarith
+    have hdR : (q.den : ℝ) ≠ 0 := by exact_mod_cast hden_ne
+    have hR : (q.num : ℝ) * 512 = (k : ℝ) * (q.den : ℝ) := by
+      field_simp [hdR] at hqR
+      linarith
+    exact_mod_cast hR
+  have hmul : q.num * dyScale = (k * dyGrid512Unit) * (q.den : ℤ) := by
+    have hsc : dyScale = 512 * dyGrid512Unit := rfl
+    rw [hsc, ← Int.mul_assoc, hnum_mul, Int.mul_right_comm]
+  unfold dyOfRat dyOfGrid512
+  dsimp only
+  rw [hmul, Int.mul_ediv_cancel _ hden_ne]
+  have hhi : ((k * dyGrid512Unit) * (q.den : ℤ) + ((q.den : ℤ) - 1)) / (q.den : ℤ) = k * dyGrid512Unit := by
+    rw [Int.mul_add_ediv_right _ _ hden_ne]
+    have hz : ((q.den : ℤ) - 1) / (q.den : ℤ) = 0 := Int.ediv_eq_zero_of_lt (by omega) (by omega)
+    omega
+  rw [hhi]
+
+private theorem intLe_iff_mkRat_512 (a b : ℤ) :
+    intLe a b = decide (mkRat a 512 ≤ mkRat b 512) := by
+  have hint : intLe a b = true ↔ a ≤ b := by
+    unfold intLe
+    cases h : b - a with
+    | ofNat n =>
+      have h0 : (0 : ℤ) ≤ b - a := by rw [h]; exact Int.natCast_nonneg n
+      have hle : a ≤ b := by omega
+      simp [intNonneg, hle]
+    | negSucc n =>
+      have h0 : b - a < 0 := by rw [h]; exact Int.negSucc_lt_zero n
+      have hnle : ¬ (a ≤ b) := by omega
+      simp [intNonneg, hnle]
+  have hrat : mkRat a 512 ≤ mkRat b 512 ↔ a ≤ b := by
+    rw [Rat.mkRat_eq_div, Rat.mkRat_eq_div]
+    constructor
+    · intro h
+      have hR : (a : ℝ) / 512 ≤ (b : ℝ) / 512 := by exact_mod_cast h
+      have hR' : (a : ℝ) ≤ (b : ℝ) := by linarith
+      exact_mod_cast hR'
+    · intro h
+      have hq : (a : ℚ) ≤ (b : ℚ) := by exact_mod_cast h
+      linarith
+  cases h : intLe a b
+  · symm; rw [decide_eq_false_iff_not]
+    intro hle; have := hint.mpr (hrat.mp hle); rw [h] at this; cases this
+  · symm; rw [decide_eq_true_eq]
+    exact hrat.mpr (hint.mp h)
+
+theorem checkDyZqChordGridIntAux_eq_rat (cRe cIm : Fin 28 → ℤ × ℤ) (tEnd512 : ℤ) :
+    ∀ (g512 : List ℤ) (cur512 : ℤ) (curDy : ℤ × ℤ) (eCur : List (ℤ × ℤ)) (nCurHi : ℤ),
+      checkDyZqChordGridIntAux cRe cIm tEnd512 cur512 curDy eCur nCurHi g512 =
+        checkDyZqChordGridAux cRe cIm (mkRat tEnd512 512) (mkRat cur512 512) curDy eCur nCurHi
+          (g512.map fun k => mkRat k 512)
+  | [], cur512, curDy, eCur, nCurHi => by
+      simp only [List.map_nil, checkDyZqChordGridIntAux, checkDyZqChordGridAux, intLe_iff_mkRat_512]
+  | b512 :: rest, cur512, curDy, eCur, nCurHi => by
+      simp only [List.map_cons, checkDyZqChordGridIntAux, checkDyZqChordGridAux,
+        dyOfRat_mkRat_512, intLe_iff_mkRat_512]
+      rw [checkDyZqChordGridIntAux_eq_rat cRe cIm tEnd512 rest b512]
+
+theorem checkDyZqChordGridIntRange_eq_rat (cRe cIm : Fin 28 → ℤ × ℤ)
+    (tStart512 tEnd512 : ℤ) (g512 : List ℤ) :
+    checkDyZqChordGridIntRange cRe cIm tStart512 tEnd512 g512 =
+      checkDyZqChordGridRange cRe cIm (mkRat tStart512 512) (mkRat tEnd512 512)
+        (g512.map fun k => mkRat k 512) := by
+  unfold checkDyZqChordGridIntRange checkDyZqChordGridRange
+  rw [dyOfRat_mkRat_512]
+  exact checkDyZqChordGridIntAux_eq_rat cRe cIm tEnd512 g512 tStart512 _ _ _
 
 end ComplexGrothendieckUB

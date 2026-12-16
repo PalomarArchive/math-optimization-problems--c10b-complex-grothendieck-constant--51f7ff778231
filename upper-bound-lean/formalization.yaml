@@ -62,24 +62,22 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Theorem 1.1 states 1.4 < K_G^C < 1.404898554746 using mixed rounding with
+      Theorem 1.1 states 1.4 < K_G^C < 1.404898554746 (and Eq. (6.36) records
+      4000/2857 < K_G^C < 1.404898554745441) using mixed rounding with
       multiple preprocessing branches (marked * on teorth/optimizationproblems,
       tracked as [HJN26]). The first four RealRho preprocessors (realRhoPq0..3,
       99.9573% of mixture weight) reuse the 15 rational polynomial coefficients
       of RHO_1..RHO_4 from the companion repository (with RHO_3 negated); no
       source code is copied, and six refinement branches plus new mixture weights
       and Lean 4 proofs are added here.
-  - title: "Bounds on the Complex Grothendieck Constant (companion repository)"
-    authors:
-      - "Steven Heilman"
-      - "Chris Jones"
-      - "Giulio Malavolta"
+  - title: "Bounds on the Complex Grothendieck Constant (companion repository to [HJN26])"
     id: "https://github.com/sheilman77/grothendieck_cx"
     type: "other"
     location: "https://github.com/sheilman77/grothendieck_cx/blob/main/audit_sparse6_altgroups.py"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
+      Companion repository to [HJN26] hosted under GitHub account sheilman77.
       Source of the 15 rational polynomial coefficients for RHO_1..RHO_4
       reused as realRhoPq0..3 (with RHO_3 negated) in RealRhoCert0..3.lean.
       Repository has no explicit LICENSE file as of 2026-12-15; no source code
@@ -164,4 +162,4 @@ fidelity:
 
 review:
   status: "unreviewed"
-  notes: "No independent referee report is included."
+  notes: "Unreviewed."
