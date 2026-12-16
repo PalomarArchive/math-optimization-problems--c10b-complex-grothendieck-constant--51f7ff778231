@@ -1,6 +1,7 @@
 module
 
 public import ComplexGrothendieckUB.DyadicCoreRat
+import ComplexGrothendieckUB.RealRhoCert5CovData
 
 @[expose] public section
 

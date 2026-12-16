@@ -9,6 +9,7 @@ public import ComplexGrothendieckUB.RealRhoCert6_H3
 public import ComplexGrothendieckUB.RealRhoCert6_H4
 public import ComplexGrothendieckUB.RealRhoCert6_H5
 public import ComplexGrothendieckUB.RealRhoCert6_HFinal
+import ComplexGrothendieckUB.RealRhoCert3
 
 @[expose] public section
 

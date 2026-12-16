@@ -9,6 +9,7 @@ public import ComplexGrothendieckUB.ZeroQuadCert2F1
 public import ComplexGrothendieckUB.ZeroQuadCert2F2
 public import ComplexGrothendieckUB.ZeroQuadCert2G1
 public import ComplexGrothendieckUB.ZeroQuadCert2G2
+import ComplexGrothendieckUB.ZeroQuadCert1
 
 @[expose] public section
 

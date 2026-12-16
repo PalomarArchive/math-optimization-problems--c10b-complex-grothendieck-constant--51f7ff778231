@@ -1,6 +1,7 @@
 module
 
 public import ComplexGrothendieckUB.GaussianBridge
+import ComplexGrothendieckUB.RealRhoCert0
 
 
 @[expose] public section

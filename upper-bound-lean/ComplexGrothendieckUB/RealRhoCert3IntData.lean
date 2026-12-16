@@ -1,6 +1,7 @@
 module
 
 public import ComplexGrothendieckUB.DyadicCoreInt
+import ComplexGrothendieckUB.ZeroQuadCert2IntData
 
 @[expose] public section
 

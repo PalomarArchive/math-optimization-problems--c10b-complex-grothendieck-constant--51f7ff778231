@@ -3,6 +3,7 @@ module
 public import ComplexGrothendieckUB.KernelExpansions
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.Calculus.SmoothSeries
+import ComplexGrothendieckUB.CauchyEstimate
 
 
 @[expose] public section

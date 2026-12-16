@@ -9,6 +9,7 @@ public import ComplexGrothendieckUB.ZeroQuadCert0F1
 public import ComplexGrothendieckUB.ZeroQuadCert0F2
 public import ComplexGrothendieckUB.ZeroQuadCert0G1
 public import ComplexGrothendieckUB.ZeroQuadCert0G2
+import ComplexGrothendieckUB.GaussianUnitary
 
 @[expose] public section
 

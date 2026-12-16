@@ -6,6 +6,7 @@ public import ComplexGrothendieckUB.RealRhoCert3_H0
 public import ComplexGrothendieckUB.RealRhoCert3_H1
 public import ComplexGrothendieckUB.RealRhoCert3_H2
 public import ComplexGrothendieckUB.RealRhoCert3_HFinal
+import ComplexGrothendieckUB.CauchyTail
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import ComplexGrothendieckUB.DyadicCoreRat
 public import ComplexGrothendieckUB.ZeroQuadCert1IntData
+import ComplexGrothendieckUB.ZeroQuadCert0Data
 
 
 @[expose] public section

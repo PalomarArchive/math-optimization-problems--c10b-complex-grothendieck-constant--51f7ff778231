@@ -1,6 +1,7 @@
 module
 
 public import ComplexGrothendieckUB.ZeroQuadCert2IntData
+import ComplexGrothendieckUB.ZeroQuadCert1G2_S5
 
 @[expose] public section
 

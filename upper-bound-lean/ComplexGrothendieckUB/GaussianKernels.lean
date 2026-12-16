@@ -6,6 +6,7 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 public import ComplexGrothendieckUB.GrothendieckCore
+import ComplexGrothendieckUB.DyadicCoreRat
 
 
 @[expose] public section

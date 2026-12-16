@@ -1,6 +1,7 @@
 module
 
 public import ComplexGrothendieckUB.RealRhoCert4CovData
+import ComplexGrothendieckUB.RealRhoCert0_C3
 
 @[expose] public section
 

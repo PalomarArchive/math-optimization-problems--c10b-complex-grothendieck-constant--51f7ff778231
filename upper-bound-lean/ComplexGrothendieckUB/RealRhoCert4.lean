@@ -4,6 +4,7 @@ public import ComplexGrothendieckUB.DyadicCoreRat
 public import ComplexGrothendieckUB.RealRhoCert4CovData
 public import ComplexGrothendieckUB.RealRhoCert4_C0
 public import ComplexGrothendieckUB.RealRhoCert4_C1
+import ComplexGrothendieckUB.RealRhoCert5
 
 @[expose] public section
 

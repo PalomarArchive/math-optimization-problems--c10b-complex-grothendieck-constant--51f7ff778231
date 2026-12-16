@@ -18,6 +18,7 @@ public import ComplexGrothendieckUB.RealRhoCert5_H7
 public import ComplexGrothendieckUB.RealRhoCert5_H8
 public import ComplexGrothendieckUB.RealRhoCert5_H9
 public import ComplexGrothendieckUB.RealRhoCert5_HFinal
+import ComplexGrothendieckUB.GaussianBridge
 
 @[expose] public section
 

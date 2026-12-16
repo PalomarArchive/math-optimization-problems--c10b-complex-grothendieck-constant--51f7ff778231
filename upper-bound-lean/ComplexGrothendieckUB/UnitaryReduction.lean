@@ -4,6 +4,7 @@ public import ComplexGrothendieckUB.GaussianUnitary
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import ComplexGrothendieckUB.MasterCertCheck
 
 
 @[expose] public section

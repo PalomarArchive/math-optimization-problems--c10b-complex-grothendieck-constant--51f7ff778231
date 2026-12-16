@@ -5,6 +5,7 @@ public import ComplexGrothendieckUB.RealRhoCert2IntData
 public import ComplexGrothendieckUB.RealRhoCert2_H0
 public import ComplexGrothendieckUB.RealRhoCert2_H1
 public import ComplexGrothendieckUB.RealRhoCert2_HFinal
+import ComplexGrothendieckUB.RealRhoCert6
 
 @[expose] public section
 

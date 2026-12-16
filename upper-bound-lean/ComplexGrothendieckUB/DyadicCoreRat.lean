@@ -2,6 +2,7 @@ module
 
 public import ComplexGrothendieckUB.DyadicCoreInt
 public import Mathlib.Data.Rat.Defs
+import ComplexGrothendieckUB.DiskInterval
 
 
 @[expose] public section
