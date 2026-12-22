@@ -4,9 +4,7 @@ public import ComplexGrothendieckUB.DyadicCoreRat
 public import ComplexGrothendieckUB.RealRhoCert0CovData
 public import ComplexGrothendieckUB.RealRhoCert0_C0
 public import ComplexGrothendieckUB.RealRhoCert0_C1
-public import ComplexGrothendieckUB.RealRhoCert0_C2
-public import ComplexGrothendieckUB.RealRhoCert0_C3
-import ComplexGrothendieckUB.RealRhoCert4
+import ComplexGrothendieckUB.RealRhoCert12
 
 @[expose] public section
 
@@ -17,9 +15,7 @@ theorem realRhoCover0_ok :
       (dyOfRat realRhoB0).1 0 piHiQ realRhoCover0 = true := by
   rw [realRhoCosTermsDy0_eq, realRhoB0Lo_eq]
   unfold realRhoCover0
-  refine checkDyCosCover_append _ _ _ (mkRat 113883 320000) _ _ _ ?_ realRhoCover0_c3_ok
-  refine checkDyCosCover_append _ _ _ (mkRat 145299 640000) _ _ _ ?_ realRhoCover0_c2_ok
-  refine checkDyCosCover_append _ _ _ (mkRat 3927 32000) _ _ _ ?_ realRhoCover0_c1_ok
+  refine checkDyCosCover_append _ _ _ (mkRat 74613 128000) _ _ _ ?_ realRhoCover0_c1_ok
   exact realRhoCover0_c0_ok
 
 def realRhoTable0_c0 : List (Int × Int) :=
@@ -43,24 +39,18 @@ def realRhoTable0_c0 : List (Int × Int) :=
   (149698986475, 149698987048), (74807658013, 74807658602),
   (37446011532, 37446012139), (18774005148, 18774005774),
   (9426770760, 9426771412), (4740119611, 4740120281),
-  (2386735530, 2386736203), (1203312974, 1203313673)
+  (2386735530, 2386736203), (1203312974, 1203313673),
+  (607414203, 607414911), (306971496, 306972219),
+  (155308110, 155308849), (78659517, 78660275),
+  (39879333, 39880116)
 ]
 
 def realRhoTable0_c1 : List (Int × Int) :=
 [
-  (607414203, 607414911), (306971496, 306972219),
-  (155308110, 155308849), (78659517, 78660275),
-  (39879333, 39880116), (20237860, 20238671),
-  (10279690, 10280511), (5226061, 5226910),
-  (2659022, 2659883), (1353922, 1354793),
-  (689815, 690698), (351622, 352519),
-  (179234, 180152), (91329, 92272),
-  (46426, 47391), (23505, 24489),
-  (11780, 12784), (5767, 6793),
-  (2714, 3755), (1105, 2165),
-  (320, 1399), (-129, 978),
-  (-343, 789), (-472, 689),
-  (-535, 638), (-569, 619)
+  (20237860, 20238671), (10279690, 10280511),
+  (5226061, 5226910), (2659022, 2659883),
+  (1353922, 1354793), (689815, 690698),
+  (351622, 352519)
 ]
 
 def realRhoTable0 : List (Int × Int) :=

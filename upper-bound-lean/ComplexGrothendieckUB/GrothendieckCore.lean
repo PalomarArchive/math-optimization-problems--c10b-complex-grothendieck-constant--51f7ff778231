@@ -5,10 +5,10 @@ public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Module
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
-import ComplexGrothendieckUB.RealRhoCert6_H5
-import ComplexGrothendieckUB.RealRhoCert6_H3
-import ComplexGrothendieckUB.RealRhoCert6_H2
-import ComplexGrothendieckUB.RealRhoCert6_H4
+import ComplexGrothendieckUB.ZeroQuadCert1G2
+import ComplexGrothendieckUB.ZeroQuadCert1G1
+import ComplexGrothendieckUB.ZeroQuadCert0G1
+import ComplexGrothendieckUB.ZeroQuadCert1F1
 
 
 @[expose] public section

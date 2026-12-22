@@ -8,6 +8,7 @@ public import Mathlib.RingTheory.Polynomial.Chebyshev
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import ComplexGrothendieckUB.GaussianKernels
 import ComplexGrothendieckUB.RealRhoCert4CovData
+import ComplexGrothendieckUB.RealRhoCert7_C0
 
 
 @[expose] public section

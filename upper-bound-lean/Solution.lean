@@ -8,7 +8,7 @@ public import ComplexGrothendieckUB.MasterCert
 
 namespace ComplexGrothendieckUB
 
-noncomputable def c10bUbTarget : ℝ := (702449 : ℝ) / 500000
+noncomputable def c10bUbTarget : ℝ := (7024483 : ℝ) / 5000000
 
 theorem complex_grothendieck_upper_bound
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]

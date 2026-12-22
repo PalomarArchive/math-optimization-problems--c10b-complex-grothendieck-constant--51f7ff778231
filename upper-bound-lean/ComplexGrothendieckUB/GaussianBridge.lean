@@ -2,6 +2,7 @@ module
 
 public import ComplexGrothendieckUB.CauchyTail
 import ComplexGrothendieckUB.RealRhoCert5_C0
+import ComplexGrothendieckUB.RealRhoCert7
 
 
 @[expose] public section

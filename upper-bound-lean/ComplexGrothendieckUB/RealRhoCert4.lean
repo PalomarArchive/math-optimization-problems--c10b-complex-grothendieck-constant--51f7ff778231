@@ -3,8 +3,12 @@ module
 public import ComplexGrothendieckUB.DyadicCoreRat
 public import ComplexGrothendieckUB.RealRhoCert4CovData
 public import ComplexGrothendieckUB.RealRhoCert4_C0
-public import ComplexGrothendieckUB.RealRhoCert4_C1
-import ComplexGrothendieckUB.RealRhoCert5
+public import ComplexGrothendieckUB.RealRhoCert4IntData
+public import ComplexGrothendieckUB.RealRhoCert4_H0
+public import ComplexGrothendieckUB.RealRhoCert4_H1
+public import ComplexGrothendieckUB.RealRhoCert4_H2
+public import ComplexGrothendieckUB.RealRhoCert4_HFinal
+import ComplexGrothendieckUB.RealRhoCert36
 
 @[expose] public section
 
@@ -15,44 +19,27 @@ theorem realRhoCover4_ok :
       (dyOfRat realRhoB4).1 0 piHiQ realRhoCover4 = true := by
   rw [realRhoCosTermsDy4_eq, realRhoB4Lo_eq]
   unfold realRhoCover4
-  refine checkDyCosCover_append _ _ _ (mkRat 51051 320000) _ _ _ ?_ realRhoCover4_c1_ok
   exact realRhoCover4_c0_ok
 
-def realRhoTable4_c0 : List (Int × Int) :=
-[
-  (868699101928593580319250, 868699101928593856834767), (10105788388512061846620, 10105788388512065063406),
-  (3172204258893606923585, 3172204258893607933349), (1530220509468467777226, 1530220509468468264346),
-  (674318728972069872857, 674318728972070087547), (295230156617274817487, 295230156617274911509),
-  (132367369003061252929, 132367369003061295124), (61081949950867435097, 61081949950867454616),
-  (28939401723088194744, 28939401723088204042), (14022432299013969689, 14022432299013974257),
-  (6923931297651090789, 6923931297651093107), (3473663027026883241, 3473663027026884471),
-  (1766411629607022487, 1766411629607023179), (908728455953386857, 908728455953387285),
-  (472217709045810401, 472217709045810700), (247552538710080668, 247552538710080899),
-  (130784488802545874, 130784488802546080), (69571406550342912, 69571406550343121),
-  (37236826724829001, 37236826724829215), (20040633253039728, 20040633253039946),
-  (10839656776597821, 10839656776598048), (5889591436160942, 5889591436161177),
-  (3213267413019042, 3213267413019289), (1759742184570835, 1759742184571095),
-  (967071274179945, 967071274180233), (533159937695510, 533159937695816),
-  (294809629789929, 294809629790254), (163462379444988, 163462379445332),
-  (90866242503183, 90866242503551), (50631520256934, 50631520257315),
-  (28275180871156, 28275180871566), (15823211561587, 15823211561993),
-  (8872236668924, 8872236669340), (4983910367926, 4983910368367),
-  (2804527604789, 2804527605240), (1580735732915, 1580735733372),
-  (892339286502, 892339286968), (504470977421, 504470977899),
-  (285591189751, 285591190242), (161892001174, 161892001681)
-]
+private theorem realRhoP4Dy_eq : dySparseOfQ realRhoPq4 = realRhoP4Dy := by decide +kernel
 
-def realRhoTable4_c1 : List (Int × Int) :=
-[
-  (91886078169, 91886078698)
-]
-
-def realRhoTable4 : List (Int × Int) :=
-  realRhoTable4_c0 ++ realRhoTable4_c1
+private theorem realRhoAlphaRev4_eq :
+    (dyAlphaSeq realRhoK4).reverse = realRhoA4K :: (realRhoAlpha4_0 ++ (realRhoAlpha4_1 ++ (realRhoAlpha4_2))) := by
+  decide +kernel
 
 theorem realRhoTable4_ok :
     (dyRealRhoCoeffs realRhoK4 realRhoPq4).map (dyMul dyPi) = realRhoTable4 := by
-  decide +kernel
+  unfold dyRealRhoCoeffs
+  rw [realRhoP4Dy_eq, realRhoAlphaRev4_eq]
+  dsimp only
+  rw [dyRealRhoHornerAux_append, realRhoH4_0_ok]
+  have hlen0 : 1 + realRhoAlpha4_0.length = 98 := by decide +kernel
+  rw [hlen0]
+  rw [dyRealRhoHornerAux_append, realRhoH4_1_ok]
+  have hlen1 : 98 + realRhoAlpha4_1.length = 138 := by decide +kernel
+  rw [hlen1]
+  rw [realRhoH4_2_ok]
+  exact realRhoTable4_final_ok
 
 theorem realRhoTable4_len : realRhoK4 < realRhoTable4.length := by decide +kernel
 

@@ -2,6 +2,7 @@ module
 
 public import ComplexGrothendieckUB.GaussianBridge
 import ComplexGrothendieckUB.RealRhoCert0
+import ComplexGrothendieckUB.MasterCertCheck
 
 
 @[expose] public section

@@ -5,16 +5,16 @@ project:
   name: "An Upper Bound for the Complex Grothendieck Constant"
   description: >-
     We prove the closed-unit-ball complex Grothendieck inequality in Lean 4.36.0
-    with constant 702449/500000 = 1.404898, implying K_G^C <= 1.404898 for
+    with constant 7024483/5000000 = 1.4048966, implying K_G^C <= 1.4048966 for
     teorth/optimizationproblems entry 10b via coordinate-wise affinity (not
     separately formalized). The proof adapts Haagerup's complex Gaussian
     correlation kernel and Schur-power lifting to a nonnegative weighted sum of
-    seven polynomial-preprocessed kernels (including RHO_1-RHO_4 from [HJN26])
-    and three 28-term radial Gaussian-moment kernels, with total weight
-    999999999995 / 10^12 = 1 - 5e-12 <= 1. Lean verifies the supplied
-    certificate using exact integer and rational arithmetic and outward-rounded
-    dyadic intervals with 80 fractional bits (arbitrary-precision Int endpoints
-    scaled by 2^80); offline search scripts are not included.
+    43 polynomial-preprocessed kernels (including RHO_1-RHO_4 from [HJN26])
+    and 2 28-term radial Gaussian-moment kernels, with total weight
+    999999999980 / 10^12 <= 1. Lean verifies the supplied certificate using exact
+    integer and rational arithmetic and outward-rounded dyadic intervals with
+    80 fractional bits (arbitrary-precision Int endpoints scaled by 2^80);
+    offline search scripts are not included.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -42,7 +42,7 @@ sources:
       We adapt Haagerup's complex Gaussian correlation identity and Schur-power
       argument (which gave K_G^C <= 8/(pi*(K_0 + 1)) approx. 1.4049091327358,
       where K_0 is the unique root in (0, 1) of Haagerup's defining equation)
-      to a mixture of ten kernels.
+      to a mixture of 45 kernels.
   - title: "Grothendieck's theorem for noncommutative C*-algebras, with an Appendix on Grothendieck's constants"
     authors:
       - "Gilles Pisier"
@@ -65,10 +65,10 @@ sources:
     note: >-
       Catalog label [HJN26]. The teorth catalog displays the Theorem 1.1 bounds
       1.4* < K_G^C < 1.404898554746*; the paper body further gives the
-      unreviewed refined bounds K_G^C > 4000/2857 (derived from Theorem 7.1 in the proof of Theorem 1.1) and
-      K_G^C < 1.404898554745441 (Eq. (6.36) with Lemma 3.2). Our four baseline
-      RealRho preprocessors carry 99.9573% of total mixture weight; six
-      refinement branches and new weights are added here.
+      unreviewed refined bounds K_G^C > 4000/2857 and K_G^C < 1.404898554745441.
+      Our four baseline RealRho preprocessors (indices 0, 1, 2, 4)
+      carry 99.8620% of total mixture weight; 41 refinement branches
+      and new weights are added here.
   - title: "Bounds on the Complex Grothendieck Constant (companion repository to [HJN26])"
     authors:
       - "Steven Heilman"
@@ -82,9 +82,8 @@ sources:
     note: >-
       Companion repository to [HJN26] (commit 7139f4cb, audit_sparse6_altgroups.py
       lines 43-65). Source of the 15 rational coefficients for RHO_1-RHO_4 reused
-      as realRhoPq0 (RealRhoCert0CovData.lean) and realRhoPq1..3
-      (RealRhoCert1..3.lean, with RHO_3 negated). No explicit LICENSE file as of
-      2026-12-15; no source code from that repository is copied here.
+      as realRhoPq0, realRhoPq1, realRhoPq2 (negated), and realRhoPq4.
+      No explicit LICENSE file as of 2026-12-21; no source code copied here.
   - title: "An Improved Lower Bound for the Complex Grothendieck Constant"
     authors:
       - "Shengtao Guo"
@@ -112,7 +111,9 @@ sources:
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/10b.md"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Provides the unit-circle scalar and unit-sphere vector formulation and table of reported bounds."
+    note: >-
+      Provides the unit-circle scalar and unit-sphere vector formulation and
+      table of reported bounds (including [Iqb2026x] 1.40489689* as of 2026-12-21).
 
 related_formalizations:
   - name: "142-complex-grothendieck (Ali Uyar)"
@@ -147,16 +148,24 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Offline numerical optimization selected the ten branch weights and
-        generated the dyadic enclosure tables (search scripts not included).
-        AI tools assisted with drafting and revising the Lean proofs.
+        Automated tooling selected the 41 refinement branches (39 RealRho
+        polynomial-preprocessed kernels and 2 28-term ZeroQuad radial
+        Gaussian-moment kernels) and the 45 mixture weights via offline
+        numerical optimization (search scripts not included), generated the
+        8556 dyadic enclosure intervals (80 fractional bits), and drafted and
+        revised the 409 Lean 4.36.0 proof and certificate modules. G. Du set
+        the complex Grothendieck target bound and mixture framework, verified
+        the upstream [HJN26] RHO_1-RHO_4 coefficient provenance, reviewed the
+        statement fidelity in Challenge.lean against constants/10b.md, audited
+        the sorry-free Solution closure and standard-axiom footprint, and
+        checked the final kernel verification results.
 
 fidelity:
   divergences: >-
     The formal statement uses closed unit balls for scalars (|s_i|, |t_j| <= 1)
     and vectors (||u_i||, ||v_j|| <= 1) in an arbitrary complex inner product
     space (completeness not assumed), allows zero dimensions m, n : Nat, and
-    states the inequality directly for 702449/500000 without defining K_G^C as
+    states the inequality directly for 7024483/5000000 without defining K_G^C as
     an infimum. The scalar supremum over the closed polydisk agrees with the
     unit-circle maximum by the maximum modulus principle in each coordinate
     (not separately formalized here); vector families are reduced to their

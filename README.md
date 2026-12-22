@@ -1,8 +1,8 @@
 # An Upper Bound for the Complex Grothendieck Constant
 
-We prove the closed-unit-ball complex Grothendieck inequality in Lean 4.36.0 (`Mathlib v4.36.0`) with constant $702449 / 500000 = 1.404898$, implying for [`teorth/optimizationproblems` entry `10b`](https://teorth.github.io/optimizationproblems/constants/10b.html):
+We prove the closed-unit-ball complex Grothendieck inequality in Lean 4.36.0 (`Mathlib v4.36.0`) with constant $7024483 / 5000000 = 1.4048966$, implying for [`teorth/optimizationproblems` entry `10b`](https://teorth.github.io/optimizationproblems/constants/10b.html):
 
-$$K_G^{\mathbb{C}} \le \frac{702449}{500000} = 1.404898.$$
+$$K_G^{\mathbb{C}} \le \frac{7024483}{5000000} = 1.4048966.$$
 
 Equivalence with the unit-circle scalar formulation follows by coordinate-wise affinity / maximum modulus (not separately formalized here). Ali Uyar (2026, commit `446dcfe6`) independently reports smaller upper bounds of $1.404570$ in Lean 4.34.0 and $1.404502384$ via external exact arithmetic (see [`upper-bound-lean/README.md`](upper-bound-lean/README.md)).
 
@@ -22,7 +22,9 @@ lake build
 lake build AxiomAudit
 ```
 
-Prepared with AI assistance (see [`upper-bound-lean/formalization.yaml`](upper-bound-lean/formalization.yaml)).
+## AI Assistance
+
+Prepared with AI assistance.
 
 ---
 
